@@ -1,9 +1,9 @@
-=== run 2026-11-28T17:21:05Z · commit af82d02 · python Python 3.12.16
+=== run 2026-11-28T17:22:38Z · commit 19bbd34 · python Python 3.12.16
 --- pip install
 pip exit=0
 --- collect.py
 {
- "run_utc": "2026-11-28T17:21:18+00:00",
+ "run_utc": "2026-11-28T17:22:52+00:00",
  "ok": [
   "yahoo_daily",
   "cnn_fear_greed",
@@ -79,9 +79,9 @@ pip exit=0
 }
 collect exit=0
 --- collect_long.py (1990~ 장기 일봉)
-yahoo_long {"run_utc": "2026-11-28T17:21:55+00:00", "fail": {}, "n": {"^NDX": 9295, "^GSPC": 9295, "^VIX": 9298, "^VIX3M": 5125, "^TNX": 9264, "^IRX": 9264, "SPY": 8516, "QQQ": 6974, "VWEHX": 9295}}
+yahoo_long {"run_utc": "2026-11-28T17:23:36+00:00", "fail": {}, "n": {"^NDX": 9295, "^GSPC": 9295, "^VIX": 9298, "^VIX3M": 5125, "^TNX": 9264, "^IRX": 9264, "SPY": 8516, "QQQ": 6974, "VWEHX": 9295}}
 collect_long exit=0
 --- collect_breadth.py (나스닥100 시장 폭, 2026-11-27 추가)
 n100_breadth {"rebuild": false, "tickers_needed": 119, "tickers_priced": 117, "last": ["2026-11-27", 101, 100, 48.0, 47.0, 48.0, 93, 7, 0, 97.7]} missing 2
 collect_breadth exit=0
---- push try 1 17:22:28Z
+--- push try 1 17:24:23Z
