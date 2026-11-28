@@ -1,5 +1,186 @@
 {
- "2026-11-27": "no table",
+ "2026-11-27": [
+  [
+   [
+    "TOTAL PUT/CALL RATIO",
+    "0.83"
+   ],
+   [
+    "INDEX PUT/CALL RATIO",
+    "1.08"
+   ],
+   [
+    "EXCHANGE TRADED PRODUCTS PUT/CALL RATIO",
+    "0.81"
+   ],
+   [
+    "EQUITY PUT/CALL RATIO",
+    "0.58"
+   ],
+   [
+    "CBOE VOLATILITY INDEX (VIX) PUT/CALL RATIO",
+    "0.9"
+   ],
+   [
+    "SPX + SPXW + SPXO PUT/CALL RATIO",
+    "1.09"
+   ],
+   [
+    "XSP PUT/CALL RATIO",
+    "1.1"
+   ],
+   [
+    "KPI BINARY OPTIONS PUT/CALL RATIO",
+    "0.56"
+   ],
+   [
+    "OEX PUT/CALL RATIO",
+    "0.0"
+   ],
+   [
+    "MRUT PUT/CALL RATIO",
+    "0.73"
+   ],
+   [
+    "MXEA PUT/CALL RATIO",
+    "0.0"
+   ],
+   [
+    "MXEF PUT/CALL RATIO",
+    "0.0"
+   ],
+   [
+    "MXACW PUT/CALL RATIO",
+    "0.0"
+   ],
+   [
+    "MXWLD PUT/CALL RATIO",
+    "0.0"
+   ],
+   [
+    "MXUSA PUT/CALL RATIO",
+    "0.0"
+   ],
+   [
+    "CBTX PUT/CALL RATIO",
+    "26.0"
+   ],
+   [
+    "MBTX PUT/CALL RATIO",
+    "20.0"
+   ],
+   [
+    "SPEQX PUT/CALL RATIO",
+    "0.0"
+   ],
+   [
+    "SPEQW PUT/CALL RATIO",
+    "0.0"
+   ],
+   [
+    "MGTN PUT/CALL RATIO",
+    "0.46"
+   ],
+   [
+    "MGTNW PUT/CALL RATIO",
+    "0.04"
+   ],
+   [
+    "DJX PUT/CALL RATIO",
+    "0.96"
+   ],
+   [
+    "DJXW PUT/CALL RATIO",
+    "0.34"
+   ],
+   [
+    "XSPBX PUT/CALL RATIO",
+    "0.0"
+   ],
+   [
+    "XSPBW PUT/CALL RATIO",
+    "2.28"
+   ],
+   [
+    "MRTBX PUT/CALL RATIO",
+    "0.0"
+   ],
+   [
+    "MRTBW PUT/CALL RATIO",
+    "0.0"
+   ]
+  ],
+  [
+   [
+    "VOLUME",
+    "5541673",
+    "4625479",
+    "10167152"
+   ],
+   [
+    "OPEN INTEREST",
+    "397332145",
+    "295775755",
+    "693107900"
+   ]
+  ],
+  [
+   [
+    "VOLUME",
+    "2206844",
+    "2376254",
+    "4583098"
+   ],
+   [
+    "OPEN INTEREST",
+    "21437433",
+    "23041279",
+    "44478712"
+   ]
+  ],
+  [
+   [
+    "VOLUME",
+    "1346409",
+    "1087315",
+    "2433724"
+   ],
+   [
+    "OPEN INTEREST",
+    "99743778",
+    "100285981",
+    "200029759"
+   ]
+  ],
+  [
+   [
+    "VOLUME",
+    "1987376",
+    "1161329",
+    "3148705"
+   ],
+   [
+    "OPEN INTEREST",
+    "276150247",
+    "172447049",
+    "448597296"
+   ]
+  ],
+  [
+   [
+    "VOLUME",
+    "196167",
+    "177002",
+    "373169"
+   ],
+   [
+    "OPEN INTEREST",
+    "6853594",
+    "4203380",
+    "11056974"
+   ]
+  ]
+ ],
  "2026-11-26": "no table",
  "2026-11-25": [
   [

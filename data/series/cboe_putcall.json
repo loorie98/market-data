@@ -3492,5 +3492,34 @@
 "MRTBW": 0.0
 },
 "2026-11-25": null,
-"2026-11-26": null
+"2026-11-26": null,
+"2026-11-27": {
+"TOTAL": 0.83,
+"INDEX": 1.08,
+"EXCHANGE TRADED PRODUCTS": 0.81,
+"EQUITY": 0.58,
+"CBOE VOLATILITY INDEX (VIX)": 0.9,
+"SPX + SPXW + SPXO": 1.09,
+"XSP": 1.1,
+"KPI BINARY OPTIONS": 0.56,
+"OEX": 0.0,
+"MRUT": 0.73,
+"MXEA": 0.0,
+"MXEF": 0.0,
+"MXACW": 0.0,
+"MXWLD": 0.0,
+"MXUSA": 0.0,
+"CBTX": 26.0,
+"MBTX": 20.0,
+"SPEQX": 0.0,
+"SPEQW": 0.0,
+"MGTN": 0.46,
+"MGTNW": 0.04,
+"DJX": 0.96,
+"DJXW": 0.34,
+"XSPBX": 0.0,
+"XSPBW": 2.28,
+"MRTBX": 0.0,
+"MRTBW": 0.0
+}
 }

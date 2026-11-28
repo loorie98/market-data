@@ -46,7 +46,7 @@
 "ts_et": "2026-11-27 07:14",
 "final": true,
 "close_official": 15.6,
-"close_official_from": "2026-11-27 17:12"
+"close_official_from": "2026-11-27 18:59"
 },
 "2026-11-27": {
 "score": 24.89,
@@ -57,7 +57,7 @@
 "market_volatility_vix": 50,
 "safe_haven_demand": 19.4,
 "junk_bond_demand": 19.2,
-"ts_et": "2026-11-27 17:12",
+"ts_et": "2026-11-27 18:59",
 "final": false
 }
 }
