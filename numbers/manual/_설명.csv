@@ -1,0 +1,22 @@
+file,설명
+cnn_px4.csv,CNN 세부 가격쪽 4개 평균
+cnn_br3.csv,CNN 세부 종목전반·신용 3개 평균
+vx_gap.csv,VX 근월물 − VIX
+qqq_flip.csv,QQQ 감마 플립(외부·자체 혼합)
+qqq_putwall.csv,QQQ 풋 월
+cnn_pc5.csv,CNN 풋/콜 5일 평균 원값
+fomc_hike.csv,12월 FOMC 25bp 인상 확률 %
+baa.csv,Baa−10년(FRED BAA10Y로 대체됨)
+bb.csv,BB 스프레드
+hy.csv,하이일드 스프레드
+stlfsi.csv,금융스트레스
+walcl.csv,연준 총자산 백만$
+tga.csv,TGA 백만$
+resv.csv,지급준비금 백만$
+rrp_daily.csv,역레포 십억$
+nfci.csv,NFCI
+two_official.csv,"2년물(재무부 공식, 11/23은 입찰 낙찰 4.700 근사)"
+qqq_pc_vol.csv,QQQ 풋/콜 거래량 기준
+cboe_total_pc.csv,Cboe 전체 풋/콜
+ism_m.csv,"ISM 제조업 PMI(그 달 1일 날짜, 기사 2곳 확인)"
+ism_s.csv,ISM 서비스업 PMI(그 달 1일 날짜)

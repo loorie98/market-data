@@ -1,9 +1,9 @@
-=== run 2026-11-28T17:22:38Z · commit 19bbd34 · python Python 3.12.16
+=== run 2026-11-28T17:24:33Z · commit 3c2eca2 · python Python 3.12.16
 --- pip install
 pip exit=0
 --- collect.py
 {
- "run_utc": "2026-11-28T17:22:52+00:00",
+ "run_utc": "2026-11-28T17:24:45+00:00",
  "ok": [
   "yahoo_daily",
   "cnn_fear_greed",
@@ -79,9 +79,181 @@ pip exit=0
 }
 collect exit=0
 --- collect_long.py (1990~ 장기 일봉)
-yahoo_long {"run_utc": "2026-11-28T17:23:36+00:00", "fail": {}, "n": {"^NDX": 9295, "^GSPC": 9295, "^VIX": 9298, "^VIX3M": 5125, "^TNX": 9264, "^IRX": 9264, "SPY": 8516, "QQQ": 6974, "VWEHX": 9295}}
+yahoo_long {"run_utc": "2026-11-28T17:25:29+00:00", "fail": {}, "n": {"^NDX": 9295, "^GSPC": 9295, "^VIX": 9298, "^VIX3M": 5125, "^TNX": 9264, "^IRX": 9264, "SPY": 8516, "QQQ": 6974, "VWEHX": 9295}}
 collect_long exit=0
 --- collect_breadth.py (나스닥100 시장 폭, 2026-11-27 추가)
 n100_breadth {"rebuild": false, "tickers_needed": 119, "tickers_priced": 117, "last": ["2026-11-27", 101, 100, 48.0, 47.0, 48.0, 93, 7, 0, 97.7]} missing 2
 collect_breadth exit=0
---- push try 1 17:24:23Z
+--- numbers 첫 채우기: git 이력에서 옮기기
+9f3d586 2026-11-24T02:58:17Z {'fred/BAMLH0A0HYM2': (577, 0), 'fred/BAMLH0A3HYC': (577, 0), 'fred/BAMLH0A1HYBB': (577, 0), 'fred/BAMLC0A0CM': (577, 0), 'fred/BAA10Y': (570, 0), 'fred/DGS2': (570, 0), 'fred/DGS10': (570, 0), 'fred/DTB3': (570, 0), 'fred/STLFSI4': (113, 0), 'fred/WALCL': (114, 0), 'fred/WRESBAL': (114, 0), 'fred/WTREGEN': (114, 0), 'fred/RRPONTSYD': (571, 0), 'fred/RPONTSYD': (571, 0), 'fred/M2SL': (25, 0), 'fred/NFCI': (113, 0), 'fred/SOFR': (570, 0), 'fred/IORB': (801, 0), 'fred/DFEDTARU': (800, 0), 'treasury': (36, 0), 'rrp': (27, 0), 'cnn_hist': (2750, 1), 'cnn_snap': (10, 0), 'vx_settle': (68, 0), 'putcall_daily': (108, 0), 'status': (1, 0)}
+2a2c175 2026-11-24T08:06:58Z {'cnn_hist': (2, 2), 'cnn_snap': (2, 0), 'status': (1, 0)}
+6ab59a0 2026-11-24T08:06:58Z {'cnn_hist': (0, 2), 'options': (2, 0)}
+218b4e1 2026-11-24T08:10:17Z {'cnn_hist': (0, 2), 'status': (1, 0)}
+519138e 2026-11-24T09:11:22Z {'cnn_hist': (4, 4), 'cnn_snap': (5, 0), 'status': (1, 0)}
+3c0bafa 2026-11-24T09:56:33Z {'cnn_hist': (0, 6), 'cnn_snap': (3, 0), 'status': (1, 0)}
+28e54fc 2026-11-24T10:02:14Z {'cnn_hist': (0, 6), 'cnn_snap': (3, 0), 'status': (1, 0)}
+034ebde 2026-11-24T12:07:47Z {'cnn_hist': (0, 6), 'cnn_snap': (3, 0), 'options': (2, 0), 'status': (1, 0)}
+38df541 2026-11-24T12:30:25Z {'cnn_hist': (0, 6), 'cnn_snap': (3, 0), 'options': (2, 0), 'status': (1, 0)}
+e9de851 2026-11-24T13:21:33Z {'fred/SOFR': (1, 0), 'fred/DFEDTARU': (1, 0), 'fred/SAHMREALTIME': (26, 0), 'fred/ICSA': (113, 0), 'fred/T10YIE': (571, 0), 'fred/T5YIE': (571, 0), 'cnn_hist': (1, 7), 'cnn_snap': (4, 0), 'options': (2, 0), 'status': (1, 0)}
+0aa98d6 2026-11-24T22:32:56Z {'fred/BAMLH0A0HYM2': (1, 0), 'fred/BAMLH0A3HYC': (1, 0), 'fred/BAMLH0A1HYBB': (1, 0), 'fred/BAMLC0A0CM': (1, 0), 'fred/BAA10Y': (1, 0), 'fred/DGS2': (1, 0), 'fred/DGS10': (1, 0), 'fred/DTB3': (1, 0), 'fred/RRPONTSYD': (1, 0), 'fred/RPONTSYD': (1, 0), 'fred/M2SL': (1, 6), 'fred/IORB': (1, 0), 'fred/T10YIE': (1, 0), 'fred/T5YIE': (1, 0), 'treasury': (1, 0), 'rrp': (1, 0), 'cnn_hist': (3, 9), 'cnn_snap': (10, 0), 'vx_settle': (0, 14), 'options': (2, 0), 'status': (1, 0)}
+b946bcc 2026-11-25T12:34:09Z {'cnn_hist': (6, 3), 'cnn_snap': (6, 0), 'putcall_daily': (27, 0), 'options': (2, 0), 'status': (1, 0)}
+4210a53 2026-11-25T22:30:14Z {'fred/BAMLH0A0HYM2': (1, 0), 'fred/BAMLH0A3HYC': (1, 0), 'fred/BAMLC0A0CM': (1, 0), 'fred/BAA10Y': (1, 0), 'fred/DGS2': (1, 0), 'fred/DGS10': (1, 0), 'fred/DTB3': (1, 0), 'fred/STLFSI4': (1, 103), 'fred/RRPONTSYD': (1, 0), 'fred/RPONTSYD': (1, 0), 'fred/NFCI': (1, 113), 'fred/SOFR': (1, 0), 'fred/IORB': (2, 0), 'fred/DFEDTARU': (1, 0), 'fred/ICSA': (1, 1), 'fred/T10YIE': (1, 0), 'fred/T5YIE': (1, 0), 'treasury': (1, 0), 'rrp': (1, 0), 'cnn_hist': (4, 8), 'cnn_snap': (10, 0), 'vx_settle': (14, 0), 'options': (2, 0), 'status': (1, 0)}
+1abc282 2026-11-26T02:37:34Z {'fred/BAMLH0A1HYBB': (1, 0), 'cnn_hist': (0, 2), 'cnn_snap': (4, 0), 'vx_settle': (14, 0), 'options': (2, 0), 'status': (1, 0)}
+f94a31b 2026-11-26T03:03:02Z {'cnn_hist': (0, 2), 'putcall_daily': (27, 0), 'options': (2, 0), 'status': (1, 0)}
+0670eaf 2026-11-26T12:33:36Z {'cnn_hist': (4, 4), 'cnn_snap': (4, 0), 'options': (2, 0), 'status': (1, 0)}
+bbd5cfc 2026-11-26T22:31:37Z {'fred/DFEDTARU': (1, 0), 'cnn_hist': (0, 4), 'options': (2, 0), 'status': (1, 0)}
+457dea5 2026-11-27T12:07:58Z {'cnn_hist': (3, 4), 'cnn_snap': (3, 0), 'options': (2, 0), 'status': (1, 0)}
+cb5e131 2026-11-27T12:09:06Z {'cnn_hist': (0, 4), 'cnn_snap': (3, 0), 'options': (2, 0), 'status': (1, 0)}
+afa3428 2026-11-27T12:29:35Z {'cnn_hist': (0, 4), 'cnn_snap': (3, 0), 'options': (2, 0), 'status': (1, 0)}
+a191cc5 2026-11-27T22:32:01Z {'fred/BAMLH0A0HYM2': (2, 0), 'fred/BAMLH0A3HYC': (2, 0), 'fred/BAMLH0A1HYBB': (2, 0), 'fred/BAMLC0A0CM': (2, 0), 'fred/DGS2': (1, 0), 'fred/DGS10': (1, 0), 'fred/DTB3': (1, 0), 'fred/WALCL': (1, 0), 'fred/WRESBAL': (1, 0), 'fred/WTREGEN': (1, 0), 'fred/RRPONTSYD': (2, 0), 'fred/RPONTSYD': (2, 0), 'fred/SOFR': (1, 0), 'fred/IORB': (3, 0), 'fred/DFEDTARU': (1, 0), 'fred/T10YIE': (2, 0), 'fred/T5YIE': (2, 0), 'treasury': (1, 0), 'rrp': (1, 0), 'cnn_hist': (7, 6), 'cnn_snap': (10, 0), 'vx_settle': (14, 0), 'options': (2, 0), 'status': (1, 0)}
+f7d2bd5 2026-11-28T17:21:18Z {'fred/DFEDTARU': (1, 0), 'cnn_snap': (3, 0), 'putcall_daily': (27, 0), 'options': (2, 0), 'status': (1, 0)}
+series {'cnn_sub': (5, 0), 'putcall_backfill': (3079, 0), 'vx_front': (362, 0), 'breadth': (6015, 0)}
+manual 84 줄
+--- numbers_ingest.py (data/latest → numbers/ CSV)
+{'options': (2, 0), 'status': (1, 0)}
+numbers_ingest exit=0
+--- collect_numbers.py (일봉 OHLCV·분봉 1/5/60분)
+분봉 NQ: {'1m': '25334봉 받음 +25334 (2026-10-30~2026-11-27)', '5m': '13499봉 받음 +13499 (2026-09~2026-11)', '60m': '13671봉 받음 +13671 (2024~2026)'}
+분봉 ES: {'1m': '25333봉 받음 +25333 (2026-10-30~2026-11-27)', '5m': '13501봉 받음 +13501 (2026-09~2026-11)', '60m': '13674봉 받음 +13674 (2024~2026)'}
+분봉 QQQ: {'1m': '17922봉 받음 +17922 (2026-10-30~2026-11-27)', '5m': '10994봉 받음 +10994 (2026-09~2026-11)', '60m': '12039봉 받음 +12039 (2024~2026)'}
+분봉 SPY: {'1m': '17633봉 받음 +17633 (2026-10-30~2026-11-27)', '5m': '10837봉 받음 +10837 (2026-09~2026-11)', '60m': '12073봉 받음 +12073 (2024~2026)'}
+분봉 KS11: {'1m': '7119봉 받음 +7119 (2026-11-02~2026-11-27)', '5m': '4279봉 받음 +4279 (2026-09~2026-11)', '60m': '4349봉 받음 +4349 (2023~2026)'}
+분봉 KQ11: {'1m': '7121봉 받음 +7121 (2026-11-02~2026-11-27)', '5m': '4304봉 받음 +4304 (2026-09~2026-11)', '60m': '4351봉 받음 +4351 (2023~2026)'}
+분봉 ZT: {'1m': '23349봉 받음 +23349 (2026-10-30~2026-11-27)', '5m': '13453봉 받음 +13453 (2026-09~2026-11)', '60m': '13626봉 받음 +13626 (2024~2026)'}
+분봉 DXY: {'1m': '24940봉 받음 +24940 (2026-10-30~2026-11-27)', '5m': '13202봉 받음 +13202 (2026-09~2026-11)', '60m': '14259봉 받음 +14259 (2024~2026)'}
+일봉 NDX: 10370일 받음 +10370 고침0 (1985-10-01~2026-11-27)
+일봉 IXIC: 14071일 받음 +14071 고침0 (1971-02-05~2026-11-27)
+일봉 GSPC: 14349일 받음 +14349 고침0 (1970-01-02~2026-11-27)
+일봉 SOX: 8198일 받음 +8198 고침0 (1994-05-04~2026-11-27)
+일봉 RUT: 9879일 받음 +9879 고침0 (1987-09-10~2026-11-27)
+일봉 DJI: 8789일 받음 +8789 고침0 (1992-01-02~2026-11-27)
+일봉 VIX: 9298일 받음 +9298 고침0 (1990-01-02~2026-11-27)
+일봉 VIX3M: 5125일 받음 +5125 고침0 (2006-07-17~2026-11-27)
+일봉 VIX1D: 904일 받음 +904 고침0 (2023-04-24~2026-11-27)
+일봉 VXN: 6501일 받음 +6501 고침0 (2001-01-23~2026-11-27)
+일봉 TNX: 14247일 받음 +14247 고침0 (1970-01-02~2026-11-27)
+일봉 IRX: 14247일 받음 +14247 고침0 (1970-01-02~2026-11-27)
+일봉 FVX: 14247일 받음 +14247 고침0 (1970-01-02~2026-11-27)
+일봉 QQQ: 6974일 받음 +6974 고침0 (1999-03-10~2026-11-27)
+일봉 QQQM: 1539일 받음 +1539 고침0 (2020-10-13~2026-11-27)
+일봉 SPY: 8516일 받음 +8516 고침0 (1993-01-29~2026-11-27)
+일봉 SPYM: 5291일 받음 +5291 고침0 (2005-11-15~2026-11-27)
+일봉 HYG: 4941일 받음 +4941 고침0 (2007-04-11~2026-11-27)
+일봉 IEF: 6123일 받음 +6123 고침0 (2002-07-30~2026-11-27)
+일봉 VWEHX: 11823일 받음 +11823 고침0 (1980-01-02~2026-11-27)
+일봉 KS11: 7375일 받음 +7375 고침0 (1996-12-11~2026-11-27)
+일봉 KQ11: 6436일 받음 +6436 고침0 (2000-10-16~2026-11-27)
+일봉 KS200: 1일 받음 +1 고침0 (2026-11-27~2026-11-27)
+일봉 N225: 13990일 받음 +13990 고침0 (1970-01-05~2026-11-27)
+일봉 HSI: 9850일 받음 +9850 고침0 (1986-12-31~2026-11-27)
+일봉 SSE: 7124일 받음 +7124 고침0 (1997-07-02~2026-11-27)
+일봉 TWII: 7206일 받음 +7206 고침0 (1997-07-02~2026-11-27)
+일봉 GDAXI: 9842일 받음 +9842 고침0 (1987-12-30~2026-11-27)
+일봉 STOXX50E: 4931일 받음 +4931 고침0 (2007-03-30~2026-11-27)
+일봉 NQ: 6614일 받음 +6614 고침0 (2000-09-18~2026-11-27)
+일봉 ES: 6614일 받음 +6614 고침0 (2000-09-18~2026-11-27)
+일봉 RTY: 2364일 받음 +2364 고침0 (2017-07-10~2026-11-27)
+일봉 YM: 6205일 받음 +6205 고침0 (2002-04-05~2026-11-27)
+일봉 NIY: 5726일 받음 +5726 고침0 (2004-02-20~2026-11-27)
+일봉 ZT: 6642일 받음 +6642 고침0 (2000-06-02~2026-11-27)
+일봉 ZF: 6588일 받음 +6588 고침0 (2000-09-21~2026-11-27)
+일봉 ZN: 6576일 받음 +6576 고침0 (2000-09-21~2026-11-27)
+일봉 GC: 6587일 받음 +6587 고침0 (2000-08-30~2026-11-27)
+일봉 SI: 6588일 받음 +6588 고침0 (2000-08-30~2026-11-27)
+일봉 HG: 6591일 받음 +6591 고침0 (2000-08-30~2026-11-27)
+일봉 CL: 6595일 받음 +6595 고침0 (2000-08-23~2026-11-27)
+일봉 BZ: 4813일 받음 +4813 고침0 (2007-07-30~2026-11-27)
+일봉 DXY: 14195일 받음 +14195 고침0 (1971-01-04~2026-11-27)
+일봉 KRW: 5965일 받음 +5965 고침0 (2003-12-01~2026-11-28)
+일봉 JPY: 7801일 받음 +7801 고침0 (1996-10-30~2026-11-28)
+일봉 BTC: 4455일 받음 +4455 고침0 (2014-09-17~2026-11-27)
+일봉 stocks/AAPL: 11583일 받음 +11583 고침0 (1980-12-12~2026-11-27)
+일봉 stocks/MSFT: 10257일 받음 +10257 고침0 (1986-03-13~2026-11-27)
+일봉 stocks/NVDA: 7006일 받음 +7006 고침0 (1999-01-22~2026-11-27)
+일봉 stocks/GOOGL: 5605일 받음 +5605 고침0 (2004-08-19~2026-11-27)
+일봉 stocks/AMZN: 7431일 받음 +7431 고침0 (1997-05-15~2026-11-27)
+일봉 stocks/AMD: 11771일 받음 +11771 고침0 (1980-03-17~2026-11-27)
+일봉 stocks/MU: 10706일 받음 +10706 고침0 (1984-06-01~2026-11-27)
+일봉 stocks/TSLA: 4130일 받음 +4130 고침0 (2010-06-29~2026-11-27)
+일봉 stocks/META: 3653일 받음 +3653 고침0 (2012-05-18~2026-11-27)
+일봉 stocks/WMT: 13677일 받음 +13677 고침0 (1972-08-25~2026-11-27)
+일봉 stocks/AVGO: 4355일 받음 +4355 고침0 (2009-08-06~2026-11-27)
+일봉 stocks/SPCX: 117일 받음 +117 고침0 (2026-06-12~2026-11-27)
+일봉 stocks/COST: 10176일 받음 +10176 고침0 (1986-07-09~2026-11-27)
+일봉 stocks/CSCO: 9262일 받음 +9262 고침0 (1990-02-16~2026-11-27)
+일봉 stocks/PLTR: 1548일 받음 +1548 고침0 (2020-09-30~2026-11-27)
+일봉 stocks/ANT: 6일 받음 +6 고침0 (2026-11-19~2026-11-27)
+일봉 stocks/ORCL: 10258일 받음 +10258 고침0 (1986-03-12~2026-11-27)
+일봉 stocks/CRWV: 420일 받음 +420 고침0 (2025-03-28~2026-11-27)
+일봉 stocks/TSM: 7329일 받음 +7329 고침0 (1997-10-09~2026-11-27)
+FAIL {}
+collect_numbers exit=0
+FRED BAMLH0A0HYM2: data 578 / numbers 581 / 같음 578 다름 0 빠짐 0
+FRED BAMLH0A3HYC: data 578 / numbers 581 / 같음 578 다름 0 빠짐 0
+FRED BAMLH0A1HYBB: data 578 / numbers 581 / 같음 578 다름 0 빠짐 0
+FRED BAMLC0A0CM: data 578 / numbers 581 / 같음 578 다름 0 빠짐 0
+FRED BAA10Y: data 569 / numbers 572 / 같음 569 다름 0 빠짐 0
+FRED DGS2: data 570 / numbers 573 / 같음 570 다름 0 빠짐 0
+FRED DGS10: data 570 / numbers 573 / 같음 570 다름 0 빠짐 0
+FRED DTB3: data 570 / numbers 573 / 같음 570 다름 0 빠짐 0
+FRED STLFSI4: data 114 / numbers 114 / 같음 114 다름 0 빠짐 0
+FRED WALCL: data 114 / numbers 115 / 같음 114 다름 0 빠짐 0
+FRED WRESBAL: data 114 / numbers 115 / 같음 114 다름 0 빠짐 0
+FRED WTREGEN: data 114 / numbers 115 / 같음 114 다름 0 빠짐 0
+FRED RRPONTSYD: data 572 / numbers 575 / 같음 572 다름 0 빠짐 0
+FRED RPONTSYD: data 572 / numbers 575 / 같음 572 다름 0 빠짐 0
+FRED M2SL: data 26 / numbers 26 / 같음 26 다름 0 빠짐 0
+FRED NFCI: data 114 / numbers 114 / 같음 114 다름 0 빠짐 0
+FRED SOFR: data 570 / numbers 573 / 같음 570 다름 0 빠짐 0
+FRED IORB: data 803 / numbers 807 / 같음 803 다름 0 빠짐 0
+FRED DFEDTARU: data 801 / numbers 805 / 같음 801 다름 0 빠짐 0
+FRED SAHMREALTIME: data 26 / numbers 26 / 같음 26 다름 0 빠짐 0
+FRED ICSA: data 114 / numbers 114 / 같음 114 다름 0 빠짐 0
+FRED T10YIE: data 572 / numbers 575 / 같음 572 다름 0 빠짐 0
+FRED T5YIE: data 572 / numbers 575 / 같음 572 다름 0 빠짐 0
+yahoo_daily.json ^GSPC 종가: data 500 / numbers 14349 / 같음 500 다름 0 빠짐 0
+yahoo_daily.json ^NDX 종가: data 500 / numbers 10370 / 같음 500 다름 0 빠짐 0
+yahoo_daily.json ^IXIC 종가: data 500 / numbers 14071 / 같음 500 다름 0 빠짐 0
+yahoo_daily.json ^RUT 종가: data 500 / numbers 9879 / 같음 500 다름 0 빠짐 0
+yahoo_daily.json ^DJI 종가: data 500 / numbers 8789 / 같음 500 다름 0 빠짐 0
+yahoo_daily.json ^VIX 종가: data 504 / numbers 9298 / 같음 504 다름 0 빠짐 0
+yahoo_daily.json ^VIX3M 종가: data 500 / numbers 5125 / 같음 500 다름 0 빠짐 0
+yahoo_daily.json ^VIX1D 종가: data 500 / numbers 904 / 같음 500 다름 0 빠짐 0
+yahoo_daily.json ^VXN 종가: data 500 / numbers 6501 / 같음 500 다름 0 빠짐 0
+yahoo_daily.json ^TNX 종가: data 501 / numbers 14247 / 같음 501 다름 0 빠짐 0
+yahoo_daily.json ^IRX 종가: data 501 / numbers 14247 / 같음 501 다름 0 빠짐 0
+yahoo_daily.json ^FVX 종가: data 501 / numbers 14247 / 같음 501 다름 0 빠짐 0
+yahoo_daily.json QQQ 종가: data 500 / numbers 6974 / 같음 500 다름 0 빠짐 0
+yahoo_daily.json QQQM 종가: data 500 / numbers 1539 / 같음 500 다름 0 빠짐 0
+yahoo_daily.json SPY 종가: data 500 / numbers 8516 / 같음 500 다름 0 빠짐 0
+yahoo_daily.json SPYM 종가: data 500 / numbers 5291 / 같음 500 다름 0 빠짐 0
+yahoo_daily.json HYG 종가: data 500 / numbers 4941 / 같음 500 다름 0 빠짐 0
+yahoo_daily.json IEF 종가: data 500 / numbers 6123 / 같음 500 다름 0 빠짐 0
+yahoo_daily.json GC=F 종가: data 502 / numbers 6587 / 같음 502 다름 0 빠짐 0
+yahoo_daily.json HG=F 종가: data 502 / numbers 6591 / 같음 502 다름 0 빠짐 0
+yahoo_daily.json CL=F 종가: data 502 / numbers 6595 / 같음 502 다름 0 빠짐 0
+yahoo_daily.json BZ=F 종가: data 502 / numbers 4813 / 같음 502 다름 0 빠짐 0
+yahoo_daily.json DX-Y.NYB 종가: data 502 / numbers 14195 / 같음 502 다름 0 빠짐 0
+yahoo_daily.json KRW=X 종가: data 519 / numbers 5965 / 같음 222 다름 237 빠짐 60  ◀
+yahoo_daily.json JPY=X 종가: data 519 / numbers 7801 / 같음 221 다름 238 빠짐 60  ◀
+yahoo_daily.json BTC-USD 종가: data 731 / numbers 4455 / 같음 730 다름 0 빠짐 1  ◀
+yahoo_long.json ^NDX 종가: data 9295 / numbers 10370 / 같음 9295 다름 0 빠짐 0
+yahoo_long.json ^GSPC 종가: data 9295 / numbers 14349 / 같음 9295 다름 0 빠짐 0
+yahoo_long.json ^VIX 종가: data 9298 / numbers 9298 / 같음 9298 다름 0 빠짐 0
+yahoo_long.json ^VIX3M 종가: data 5125 / numbers 5125 / 같음 5125 다름 0 빠짐 0
+yahoo_long.json ^TNX 종가: data 9264 / numbers 14247 / 같음 9264 다름 0 빠짐 0
+yahoo_long.json ^IRX 종가: data 9264 / numbers 14247 / 같음 9264 다름 0 빠짐 0
+yahoo_long.json SPY 종가: data 8516 / numbers 8516 / 같음 8304 다름 212 빠짐 0  ◀
+yahoo_long.json QQQ 종가: data 6974 / numbers 6974 / 같음 6972 다름 2 빠짐 0  ◀
+yahoo_long.json VWEHX 종가: data 9295 / numbers 11823 / 같음 9295 다름 0 빠짐 0
+재무부 10년물: data 39 / numbers 39 / 같음 39 다름 0 빠짐 0
+역레포: data 28 / numbers 30 / 같음 28 다름 0 빠짐 0
+VX 근월물: data 362 / numbers 362 / 같음 362 다름 0 빠짐 0
+풋/콜 TOTAL: data 138 / numbers 139 / 같음 138 다름 0 빠짐 0
+CNN 세부 종합점수: data 5 / numbers 5 / 같음 5 다름 0 빠짐 0
+시장 폭 a50: data 6015 / numbers 6015 / 같음 6015 다름 0 빠짐 0
+CNN 종합 과거값: data 275 / numbers 279 / 같음 275 다름 0 빠짐 0
+옵션 QQQ 마지막 회차: data 1 / numbers 17 / 같음 1 다름 0 빠짐 None
+옵션 SPY 마지막 회차: data 1 / numbers 17 / 같음 1 다름 0 빠짐 None
+목록 168 항목
+--- push try 1 17:27:53Z

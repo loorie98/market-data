@@ -1,0 +1,29 @@
+{
+ "run_utc": "2026-11-28T17:26:10+00:00",
+ "rebuild": false,
+ "members_source": "github.com/jmccarrell/n100tickers (MIT) + data/ref/n100_changes_extra.json",
+ "members_years": [
+  2003,
+  2026
+ ],
+ "tickers_needed": 119,
+ "tickers_priced": 117,
+ "missing": {
+  "EA": "no data in member period",
+  "WBD": "no data in member period"
+ },
+ "partial": {},
+ "last": [
+  "2026-11-27",
+  101,
+  100,
+  48.0,
+  47.0,
+  48.0,
+  93,
+  7,
+  0,
+  97.7
+ ],
+ "note": "옛 종목 일부는 야후에 주가가 없어 빠짐 — priced/n(커버리지)이 낮은 해(대략 2017년 이전)는 참고만"
+}
