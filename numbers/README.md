@@ -24,12 +24,18 @@
 | options/ | QQQ·SPY 옵션 자체 계산(수집 회차별) |
 | breadth/ | 나스닥100 시장 폭 |
 | manual/ | 예전에 손으로 적던 기록(ISM, 감마 플립, FOMC 확률 등) |
-| _log/ | 수집 기록, data/ → numbers/ 대조표 |
+| ref/ | 손으로 적는 참고 파일(나스닥100 구성 종목 변경 n100_changes_extra.json — 필요할 때만) |
+| _log/ | 수집 기록, 실행 출력(run_log.txt), data/ → numbers/ 대조표 |
 
 ## 수집
-- GitHub Actions `collect-market-data`(한국 평일 06:35, 20:35)가 `scripts/run.sh`에서
-  `numbers_ingest.py`(FRED·CNN·Cboe·옵션 등) → `collect_numbers.py`(일봉·분봉) → `numbers_catalog.py`(안내판) 순서로 갱신
-- 처음 채우기: `python scripts/collect_numbers.py --backfill`, `python scripts/numbers_ingest.py --from-git-history`
+- GitHub Actions `collect-market-data`(한국 평일 06:35, 20:35)가 `scripts/run.sh`에서 이 순서로 갱신
+  1. `numbers_to_work.py` — 지난 회차를 이어 쓰는 파일(CNN 세부 모음·풋/콜 과거·시장 폭·옵션 직전 값)을 numbers/에서 되살려 작업 폴더(/tmp, 커밋 안 함)에 둠
+  2. `collect.py`(FRED·CNN·Cboe·재무부·역레포·옵션)·`collect_breadth.py`(시장 폭) — 실행하는 동안만 data/ 자리에 작업 폴더를 끼워 거기에 씀(진짜 data/는 손대지 않음)
+  3. `numbers_ingest.py --dir 작업 폴더` — numbers/ CSV로 옮겨 쌓음
+  4. `collect_numbers.py`(일봉·분봉) → `numbers_catalog.py`(안내판)
+- 실행 기록: `_log/run_log.txt`(설치·수집·저장 단계 출력), `_log/collect_py_status.csv`, `_log/status.csv`
+- 처음 채우기(이미 끝남): `python scripts/collect_numbers.py --backfill`, `python scripts/numbers_ingest.py --from-git-history`
 
 ## data/ 폴더와의 관계
-- data/는 백업입니다. 보고서·분석 코드가 numbers/를 읽도록 바뀌면 data/ 수집을 멈추고 동결합니다(원장님 결정 2026-11-29)
+- **data/는 2026-11-29부터 동결된 백업입니다**(마지막 수집 회차 2026-11-28 17:27Z, 커밋 dc04ed4). 더 이상 갱신하지 않으며 지우지도 않습니다
+- 그 시점까지의 data/ 내용은 모두 numbers/로 옮겨 대조를 마쳤습니다(`_log/migration_check.csv`)
