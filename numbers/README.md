@@ -1,4 +1,4 @@
-# numbers/ — 수치 저장소 (2026-11-29 신설)
+# data/ — 수치 저장소 (2026-11-29 신설, 처음 이름 numbers/)
 
 시장 숫자를 한곳에 모으는 곳입니다. **어디에 무엇이 있는지는 `_목록.csv` 한 장으로 확인**합니다.
 
@@ -25,17 +25,18 @@
 | breadth/ | 나스닥100 시장 폭 |
 | manual/ | 예전에 손으로 적던 기록(ISM, 감마 플립, FOMC 확률 등) |
 | ref/ | 손으로 적는 참고 파일(나스닥100 구성 종목 변경 n100_changes_extra.json — 필요할 때만) |
-| _log/ | 수집 기록, 실행 출력(run_log.txt), data/ → numbers/ 대조표 |
+| _log/ | 수집 기록, 실행 출력(run_log.txt), 옛 자료 옮기기 대조표 |
 
 ## 수집
 - GitHub Actions `collect-market-data`(한국 평일 06:35, 20:35)가 `scripts/run.sh`에서 이 순서로 갱신
-  1. `numbers_to_work.py` — 지난 회차를 이어 쓰는 파일(CNN 세부 모음·풋/콜 과거·시장 폭·옵션 직전 값)을 numbers/에서 되살려 작업 폴더(/tmp, 커밋 안 함)에 둠
-  2. `collect.py`(FRED·CNN·Cboe·재무부·역레포·옵션)·`collect_breadth.py`(시장 폭) — 실행하는 동안만 data/ 자리에 작업 폴더를 끼워 거기에 씀(진짜 data/는 손대지 않음)
-  3. `numbers_ingest.py --dir 작업 폴더` — numbers/ CSV로 옮겨 쌓음
+  1. `numbers_to_work.py` — 지난 회차를 이어 쓰는 파일(CNN 세부 모음·풋/콜 과거·시장 폭·옵션 직전 값)을 data/에서 되살려 작업 폴더(/tmp/md_work, 커밋 안 함)에 둠
+  2. `collect.py`(FRED·CNN·Cboe·재무부·역레포·옵션)·`collect_breadth.py`(시장 폭) — 작업 폴더에 씀
+  3. `numbers_ingest.py --dir 작업 폴더` — data/ CSV로 옮겨 쌓음
   4. `collect_numbers.py`(일봉·분봉) → `numbers_catalog.py`(안내판)
 - 실행 기록: `_log/run_log.txt`(설치·수집·저장 단계 출력), `_log/collect_py_status.csv`, `_log/status.csv`
-- 처음 채우기(이미 끝남): `python scripts/collect_numbers.py --backfill`, `python scripts/numbers_ingest.py --from-git-history`
+- 처음 채우기(이미 끝남): `python scripts/collect_numbers.py --backfill`
+- 스크립트 이름의 `numbers_`는 처음 이름이 남은 것일 뿐, 모두 이 data/ 폴더를 씀
 
-## data/ 폴더와의 관계
-- **data/는 2026-11-29부터 동결된 백업입니다**(마지막 수집 회차 2026-11-28 17:27Z, 커밋 dc04ed4). 더 이상 갱신하지 않으며 지우지도 않습니다
-- 그 시점까지의 data/ 내용은 모두 numbers/로 옮겨 대조를 마쳤습니다(`_log/migration_check.csv`)
+## 옛 data_old/ 폴더
+- 2026-11-28 17:27Z 회차까지의 옛 수집 구조(latest/·history/·series/). 내용은 모두 이 폴더로 옮겨 대조를 마쳤음(`_log/migration_check.csv`)
+- 삭제 예정 — 어떤 코드·보고서도 읽지 않음
