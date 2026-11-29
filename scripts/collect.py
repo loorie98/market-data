@@ -1,6 +1,7 @@
 """시장 자료 자동 수집 (GitHub Actions에서 실행)
-- 매일 정해진 시각에 공개 자료를 받아 data/ 아래에 저장하고 커밋한다.
-- 한 자료가 실패해도 나머지는 계속 받는다. 결과는 data/latest/status.json 에 기록.
+- 매일 정해진 시각에 공개 자료를 받아 작업 폴더(MD_WORK, 기본 /tmp/md_work — 커밋하지 않음)에 쓴다.
+  → run.sh가 numbers_ingest.py로 저장소 data/ CSV에 옮겨 쌓는다(2026-11-29부터. 예전 data/ 구조는 data_old/로 옮겨짐, 삭제 예정).
+- 한 자료가 실패해도 나머지는 계속 받는다. 결과는 작업 폴더 latest/status.json → data/_log/collect_py_status.csv.
 - 필요 비밀값: FRED_API_KEY (https://fredaccount.stlouisfed.org 에서 무료 발급)
 """
 import os, io, json, math, datetime as dt, traceback
@@ -12,10 +13,11 @@ import us_calendar as CAL   # 미국 공식 거래 일정(scripts/us_calendar.py
 # 2026-11-26 1차 오류 수정: 지표별 수집 결과(status.detail) · CNN 날짜를 거래일 기준으로 · 옵션 만기 시각 뉴욕 기준 · 당일 만기 최소 1일 제거 · 감마 플립은 현재가에 가장 가까운 교차점 · 딜러 가정 설명 정정
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LATEST = os.path.join(ROOT, 'data', 'latest')
+WORK = os.environ.get('MD_WORK') or '/tmp/md_work'   # 2026-11-29: 저장소 안에 쓰지 않음
+LATEST = os.path.join(WORK, 'latest')
 NOW = dt.datetime.now(dt.timezone.utc)
 STAMP = NOW.strftime('%Y-%m-%d')
-HIST = os.path.join(ROOT, 'data', 'history', STAMP)
+HIST = os.path.join(WORK, 'history', STAMP)
 os.makedirs(LATEST, exist_ok=True); os.makedirs(HIST, exist_ok=True)
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
       'Accept': 'application/json,text/csv,text/html;q=0.9,*/*;q=0.8'}
@@ -86,8 +88,8 @@ def cnn():
     h = dict(UA, Referer='https://edition.cnn.com/', Origin='https://edition.cnn.com')
     d = requests.get(f'https://production.dataviz.cnn.io/index/fearandgreed/graphdata/{start}', headers=h, timeout=40)
     d.raise_for_status(); j = d.json(); save('cnn_fear_greed.json', j)
-    # 세부 7개 '점수'는 CNN이 그날 것만 주므로 매일 모아 둠 (data/series/cnn_sub_scores.json, 날짜 = 미국 기준일)
-    p = os.path.join(ROOT, 'data', 'series', 'cnn_sub_scores.json'); os.makedirs(os.path.dirname(p), exist_ok=True)
+    # 세부 7개 '점수'는 CNN이 그날 것만 주므로 매일 모아 둠 (작업 폴더 series/cnn_sub_scores.json → data/sentiment/cnn_sub_scores.csv, 날짜 = 미국 기준일)
+    p = os.path.join(WORK, 'series', 'cnn_sub_scores.json'); os.makedirs(os.path.dirname(p), exist_ok=True)
     h = json.load(open(p)) if os.path.exists(p) else {}
     # CNN은 지표마다 새 자료가 들어올 때 바로 다시 계산함(정해진 주기 없음). 장 마감 뒤에도 정크본드(약 18:30 ET)·신고가/시장 폭(약 19:00 ET)이 늦게 들어옴
     # → 점수가 속한 거래일(session) = 그날 개장(09:30 ET) 뒤면 그날, 아니면(장 전·휴장일) 직전 거래일. 그 거래일 19:00 ET 이후 값이면 '확정', 그 전이면 '잠정'.
@@ -241,8 +243,8 @@ def options():
     status['detail']['options_qqq_spy'] = {k: ('fail ' + v['error'][:80]) if 'error' in v else ('stale' if v.get('stale') else f"ok {v.get('spot_date')}") for k, v in out.items()}
     save('options_summary.json', out)
 
-# 8. 과거값 채우기(백필) — 하루 한 번씩 비어 있는 날짜를 조금씩 채움 (data/series/)
-SER = os.path.join(ROOT, 'data', 'series'); os.makedirs(SER, exist_ok=True)
+# 8. 과거값 채우기(백필) — 하루 한 번씩 비어 있는 날짜를 조금씩 채움 (작업 폴더 series/ → data/sentiment/)
+SER = os.path.join(WORK, 'series'); os.makedirs(SER, exist_ok=True)
 def bdays_back(n):
     d, out = NOW.date() - dt.timedelta(days=1), []
     while len(out) < n:

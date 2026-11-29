@@ -1,4 +1,4 @@
-"""numbers/_목록.csv — 모든 수치 파일의 안내판 (매 수집 끝에 다시 만듦)
+"""data/_목록.csv — 모든 수치 파일의 안내판 (매 수집 끝에 다시 만듦)
 열: 파일, 설명, 출처, 줄수, 시작, 마지막, 마지막_받은시각
 """
 import sys, os, csv, glob
@@ -22,8 +22,8 @@ FIXED = {
     'sentiment/vx_settlement.csv': ('VIX 선물 만기별 정산가(최근 5영업일씩)', 'Cboe 정산 CSV'),
     'options/qqq_spy_daily.csv': ('QQQ·SPY 옵션 자체 계산(감마 플립·풋 월·콜 월·Net GEX·풋/콜) — 수집 회차별 한 줄', '야후 옵션 목록 → 자체 계산(추정)'),
     'breadth/n100_breadth.csv': ('나스닥100 시장 폭(20·50·200일선 위 비율, 상승·하락 종목 수)', '야후 종목 일봉 → 자체 계산'),
-    '_log/status.csv': ('numbers 시세 수집 회차별 성공·실패', '자체'), '_log/collect_py_status.csv': ('기존 collect.py 회차별 성공·실패(옮김 포함)', '자체'),
-    '_log/migration_check.csv': ('data/ → numbers/ 옮기기 대조표(2026-11-29)', '자체'),
+    '_log/status.csv': ('collect_numbers.py 시세 수집 회차별 성공·실패', '자체'), '_log/collect_py_status.csv': ('collect.py(CNN·FRED·Cboe·옵션 등) 회차별 성공·실패', '자체'),
+    '_log/migration_check.csv': ('옛 data/ 자료를 이 저장소로 옮길 때의 대조표(2026-11-29, 기록용)', '자체'),
 }
 
 def describe(rel):

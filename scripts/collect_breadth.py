@@ -1,10 +1,10 @@
 """나스닥100 시장 폭(breadth) 수집·계산 — 2026-11-27 원장님 지시로 추가
 - 구성 종목 이력: jmccarrell/n100tickers (MIT 라이선스)의 연도별 YAML을 실행 때마다 받아 씀(2003~)
-  + data/ref/n100_changes_extra.json 에 직접 적은 변경(원본이 아직 반영 안 한 것)을 덧붙임
+  + data/ref/n100_changes_extra.json(저장소, 2026-11-29부터 이 위치) 에 직접 적은 변경(원본이 아직 반영 안 한 것)을 덧붙임
 - 주가: 야후 차트 API 일봉(분할 반영 종가·거래량)
-- 결과: data/series/n100_breadth.json (날짜별 1줄, 작음) — 원본 주가는 저장소에 남기지 않음
+- 결과: 작업 폴더(MD_WORK) series/n100_breadth.json → run.sh가 data/breadth/n100_breadth.csv로 옮김 (날짜별 1줄, 작음) — 원본 주가는 저장소에 남기지 않음
 - 하루 두 번 실행: 평소엔 최근 2년만 받아 마지막 ~1년을 다시 계산해 덮어씀.
-  data/series/n100_breadth.json 이 없거나 REBUILD=1 이면 2003년부터 전체 재계산(약 320종목, 3~4분)
+  작업 폴더의 n100_breadth.json(실행 처음에 data/breadth에서 되살림)이 없거나 REBUILD=1 이면 2003년부터 전체 재계산(약 320종목, 3~4분)
 - 실패해도 다른 수집에는 영향 없음
 
 열(cols) 뜻
@@ -16,8 +16,9 @@
 """
 import os, json, re, time, datetime as dt, requests
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SERIES = os.path.join(ROOT, 'data', 'series'); os.makedirs(SERIES, exist_ok=True)
-REF = os.path.join(ROOT, 'data', 'ref'); os.makedirs(REF, exist_ok=True)
+WORK = os.environ.get('MD_WORK') or '/tmp/md_work'   # 2026-11-29: 저장소 안에 쓰지 않음
+SERIES = os.path.join(WORK, 'series'); os.makedirs(SERIES, exist_ok=True)
+REF = os.path.join(ROOT, 'data', 'ref')   # 손으로 적는 구성 종목 변경(저장소 data/ref/)
 OUT = os.path.join(SERIES, 'n100_breadth.json')
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'}
 YAML_URL = 'https://raw.githubusercontent.com/jmccarrell/n100tickers/main/src/nasdaq_100_ticker_history/n100-ticker-changes-{y}.yaml'

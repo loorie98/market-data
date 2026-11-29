@@ -1,11 +1,10 @@
-"""numbers/ → 수집 작업 폴더 되살리기 (2026-11-29, data/ 동결과 함께 신설)
-collect.py·collect_breadth.py는 지난 회차 결과를 이어 쓰는 파일이 있음(예전엔 data/ 안에 있던 것):
+"""data/ → 수집 작업 폴더 되살리기 (2026-11-29 신설)
+collect.py·collect_breadth.py는 지난 회차 결과를 이어 쓰는 파일이 있음:
   series/cnn_sub_scores.json  — CNN 세부 점수 모음(전일 마감 점수를 붙이려면 지난 날짜가 있어야 함)
   series/cboe_putcall.json    — 풋/콜 과거 채우기(이미 받은 날짜는 건너뜀)
   series/n100_breadth.json    — 시장 폭(최근 약 1년만 다시 계산, 그 앞은 이어 씀)
   latest/options_summary.json — 야후가 미결제약정을 0으로 비운 회차에 직전 값을 유지
-이 파일들을 numbers/ CSV에서 같은 모양으로 다시 만들어 작업 폴더(커밋하지 않음)에 둔다.
-→ data/는 손대지 않고(동결), 이어 쓰는 상태는 numbers/가 유일한 원본이 된다.
+이 파일들을 data/ CSV에서 같은 모양으로 다시 만들어 작업 폴더(커밋하지 않음)에 둔다 → 이어 쓰는 상태도 data/가 유일한 원본.
 사용: python scripts/numbers_to_work.py <작업 폴더>
 """
 import sys, os, json

@@ -1,4 +1,4 @@
-"""numbers/ 수치 저장소 공통 도구 (2026-11-29, 원장님 지시로 신설)
+"""data/ 수치 저장소 공통 도구 (2026-11-29, 원장님 지시로 신설 — 처음 이름 numbers/, 같은 날 data/로 바꿈)
 설계: 프로젝트 claude/설계_2026-11-29_numbers폴더_수치저장소.md
 원칙
 - 한 수치 = 한 파일(CSV, 시각은 UTC)
@@ -9,7 +9,7 @@ import os, csv, io, json, time, datetime as dt
 import requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NUM = os.path.join(ROOT, 'numbers')
+NUM = os.path.join(ROOT, 'data')   # 수치 저장소(2026-11-29 numbers/ → data/ 이름 변경)
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'}
 NOW = dt.datetime.now(dt.timezone.utc)
 STAMP = NOW.strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -40,7 +40,7 @@ DAILY = {
     'BZ=F': ('BZ', '브렌트 원유 선물'), 'DX-Y.NYB': ('DXY', '달러 지수'), 'KRW=X': ('KRW', '원/달러'), 'JPY=X': ('JPY', '엔/달러'),
     'BTC-USD': ('BTC', '비트코인'),
 }
-# 상위 15(2026-11-19 QQQ 비중) + 관심 종목 → numbers/daily/stocks/
+# 상위 15(2026-11-19 QQQ 비중) + 관심 종목 → data/daily/stocks/
 STOCKS = {
     'AAPL': '애플', 'MSFT': '마이크로소프트', 'NVDA': '엔비디아', 'GOOGL': '알파벳(A)', 'AMZN': '아마존', 'AMD': 'AMD',
     'MU': '마이크론', 'TSLA': '테슬라', 'META': '메타', 'WMT': '월마트', 'AVGO': '브로드컴', 'SPCX': '스페이스X',

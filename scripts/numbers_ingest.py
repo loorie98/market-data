@@ -1,9 +1,7 @@
-"""data/ 수집 결과 → numbers/ CSV로 옮겨 쌓기 (2026-11-29 신설)
-사용
-  python scripts/numbers_ingest.py --from-git-history  : 처음 한 번. data/latest가 바뀐 모든 커밋(수집 회차)을 오래된 순서로 읽어 옮김
-  python scripts/numbers_ingest.py                     : 매 수집 뒤. 방금 만든 data/latest를 한 회차로 옮김
-  (data/ 수집을 멈추면 collect.py가 쓰는 임시 폴더를 --dir 로 넘김)
+"""수집 작업 폴더 → data/ CSV로 옮겨 쌓기 (2026-11-29 신설)
+사용: python scripts/numbers_ingest.py --dir <작업 폴더>   — collect.py·collect_breadth.py가 방금 쓴 작업 폴더(latest/, series/)를 한 회차로 옮김
 받은 시각(fetched_utc) = 그 회차 status.json의 run_utc. 같은 날짜 값이 회차마다 다르면(FRED 개정 등) 새 줄로 남음.
+(처음 채울 때 쓰던 옛 data/ git 이력 옮기기 기능은 2026-11-29 옛 data/ 정리와 함께 없앰)
 """
 import sys, os, json, subprocess, io, csv, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -106,7 +104,7 @@ def ingest(read, fetched):
     return res
 
 def ingest_series(read_series, fetched):
-    """data/series/ (스스로 쌓아 온 시리즈) — 마지막 판을 옮김"""
+    """작업 폴더 series/ (지난 회차를 이어 쓴 시리즈) — 마지막 판을 옮김"""
     res = {}
     s = read_series('cnn_sub_scores.json')
     if s:
@@ -132,29 +130,15 @@ def ingest_series(read_series, fetched):
         open(path('breadth', 'n100_breadth_meta.json'), 'w').write(json.dumps(j.get('_meta', {}), ensure_ascii=False, indent=1))
     return res
 
-def git(*a): return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True).stdout
-
 if __name__ == '__main__':
-    if '--from-git-history' in sys.argv:
-        commits = git('log', '--reverse', '--format=%H %cI', '--', 'data/latest').split('\n')
-        for line in filter(None, commits):
-            h, when = line.split()
-            def rd(name, h=h):
-                out = subprocess.run(['git', 'show', f'{h}:data/latest/{name}'], cwd=ROOT, capture_output=True, text=True)
-                return out.stdout if out.returncode == 0 else None
-            stt = rd('status.json'); fetched = (json.loads(stt).get('run_utc') if stt else None) or when
-            fetched = fetched[:19].replace('+00:00', '') + 'Z' if not fetched.endswith('Z') else fetched
-            r = ingest(rd, fetched); print(h[:7], fetched, {k: v for k, v in r.items() if v != (0, 0)})
-        last = git('log', '-1', '--format=%H', '--', 'data/series').strip()
-        print('series', ingest_series(lambda n: subprocess.run(['git', 'show', f'{last}:data/series/{n}'], cwd=ROOT, capture_output=True, text=True).stdout or None, STAMP))
-    else:
-        d = sys.argv[sys.argv.index('--dir') + 1] if '--dir' in sys.argv else os.path.join(ROOT, 'data')
-        rd = lambda n: open(os.path.join(d, 'latest', n), encoding='utf-8').read() if os.path.exists(os.path.join(d, 'latest', n)) else None
-        stt = rd('status.json'); fetched = STAMP
-        if stt:
-            ru = json.loads(stt).get('run_utc', '')
-            if ru: fetched = ru[:19] + 'Z'
-        r = ingest(rd, fetched)
-        rs = lambda n: open(os.path.join(d, 'series', n), encoding='utf-8').read() if os.path.exists(os.path.join(d, 'series', n)) else None
-        r.update(ingest_series(rs, fetched))
-        print({k: v for k, v in r.items() if v != (0, 0)})
+    if '--dir' not in sys.argv: sys.exit('사용: numbers_ingest.py --dir <작업 폴더>')
+    d = sys.argv[sys.argv.index('--dir') + 1]
+    rd = lambda n: open(os.path.join(d, 'latest', n), encoding='utf-8').read() if os.path.exists(os.path.join(d, 'latest', n)) else None
+    stt = rd('status.json'); fetched = STAMP
+    if stt:
+        ru = json.loads(stt).get('run_utc', '')
+        if ru: fetched = ru[:19] + 'Z'
+    r = ingest(rd, fetched)
+    rs = lambda n: open(os.path.join(d, 'series', n), encoding='utf-8').read() if os.path.exists(os.path.join(d, 'series', n)) else None
+    r.update(ingest_series(rs, fetched))
+    print({k: v for k, v in r.items() if v != (0, 0)})

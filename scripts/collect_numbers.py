@@ -1,14 +1,14 @@
-"""numbers/ 시세 수집 (2026-11-29 신설) — 일봉 OHLCV + 분봉(1·5·60분)
+"""data/ 시세 수집 (2026-11-29 신설) — 일봉 OHLCV + 분봉(1·5·60분)
 사용: python scripts/collect_numbers.py            (평소: 일봉 최근 1개월·분봉 보관 기간 전체를 받아 덧붙임)
       python scripts/collect_numbers.py --backfill (처음 한 번: 일봉을 가장 오래된 날부터)
 파일
-- numbers/daily/<이름>.csv, numbers/daily/stocks/<티커>.csv : date,open,high,low,close,volume,fetched_utc
+- data/daily/<이름>.csv, data/daily/stocks/<티커>.csv : date,open,high,low,close,volume,fetched_utc
     · date = 그 거래소 현지 날짜. close는 야후 '종가'(액면분할 반영, 배당 미반영)
     · 같은 날짜 값이 나중에 달라지면 fetched_utc가 다른 새 줄로 추가(옛 줄은 남김) → 쓸 때는 날짜별 마지막 줄
     · 아직 끝나지 않은 오늘 봉은 저장하지 않음
-- numbers/daily/_events/<이름>.csv : date,type(div/split),value,fetched_utc  (배당·액면분할)
-- numbers/intraday/1m/<이름>/<UTC날짜>.csv : ts_utc,open,high,low,close,volume  (야후 1분봉 약 30일 보관 → 매 실행 30일 전체 확인)
-- numbers/intraday/5m/<이름>/<YYYY-MM>.csv, numbers/intraday/60m/<이름>/<YYYY>.csv : 같은 열 (5분봉 약 60일·60분봉 약 2년 보관)
+- data/daily/_events/<이름>.csv : date,type(div/split),value,fetched_utc  (배당·액면분할)
+- data/intraday/1m/<이름>/<UTC날짜>.csv : ts_utc,open,high,low,close,volume  (야후 1분봉 약 30일 보관 → 매 실행 30일 전체 확인)
+- data/intraday/5m/<이름>/<YYYY-MM>.csv, data/intraday/60m/<이름>/<YYYY>.csv : 같은 열 (5분봉 약 60일·60분봉 약 2년 보관)
     · 분봉은 같은 시각이면 먼저 받은 값 유지, 마지막 3분 안의 봉은 아직 바뀔 수 있어 저장하지 않음
 """
 import sys, os, time, datetime as dt, traceback
