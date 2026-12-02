@@ -3,7 +3,8 @@
   - data/news/events.csv  : Claude(예약 작업)가 고른 뉴스 사건 — event_id,event_utc,title,kind,target,time_stage,source_url,added_utc
                             target = 종목 기호(종목 사건) 또는 비움(지수 전체)
   - data/news/spikes.csv  : 가격 급변(자동) — event_id = spike:<시작 UTC>
-반응 대상: NQ(나스닥100 선물, 항상) + QQQ(사건이 정규장 09:30~16:00 ET 안일 때) — 1분봉 data/intraday/1m/<이름>/<UTC날짜>.csv
+반응 대상: NQ(나스닥100 선물, 항상) + QQQ(사건이 정규장 09:30~16:00 ET 안일 때) + 종목 사건이면 그 종목(stocks/<티커>, 장 전·장 후 포함)
+  — 1분봉 data/intraday/1m/<이름>/<UTC날짜>.csv
 계산
   p0     = 사건 시각 직전 1분봉 종가(사건 시각보다 앞에서 시작한 마지막 봉, 5분 넘게 비어 있으면 계산 안 함)
   r5/r30/r60 = 사건 뒤 5·30·60분 시점 종가 ÷ p0 − 1 (%)  — 그 시점 직전 5분 안에 봉이 없으면 비움(다른 시각 값으로 채우지 않음)
@@ -14,7 +15,7 @@
      60분 변화가 ±0.05% 미만이면 나누지 않음(비율이 의미 없게 커짐)
   상태: 아직 오지 않은 시점은 비우고 state=대기, 모두 채워지면 완료
 저장: data/news/reactions.csv (사건×대상 한 줄, 매 실행 최근 15일 사건을 다시 계산해 덮어씀 — 계산값이라 원자료 원칙과 별개, computed_utc 로 표시)
-종목 사건의 그 종목 반응: 종목 분봉을 아직 모으지 않아 지금은 계산하지 않음(note 에 표시)
+종목 1분봉은 2026-12-02부터 모음(야후 약 30일 치를 처음에 받음). 목록 밖 종목은 note 에 표시
 """
 import os, sys, csv, glob, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -72,11 +73,16 @@ for eid, eu, src, title, target in events:
     t = dt.datetime.strptime(eu, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=UTC)
     if t < since: continue
     syms = ['NQ'] + (['QQQ'] if in_regular(t) else [])
+    if target:                                   # 종목 사건: 그 종목 1분봉(장 전·장 후 포함)이 있으면 그 종목도
+        for tk in target.replace(',', ' ').split():
+            if os.path.isdir(os.path.join(NUM, 'intraday', '1m', 'stocks', tk)): syms.append(f'stocks/{tk}')
     ca, cb, c5 = session_closes(t)
     for sym in syms:
         p0 = price_at(sym, t); row = {'event_id': eid, 'event_utc': eu, 'source': src, 'title': title[:200], 'symbol': sym, 'p0': f(p0, 4)}
         notes = []
-        if target: notes.append(f'종목 {target} 반응은 종목 분봉 없음 — 미계산')
+        if target and sym == 'NQ':
+            miss = [tk for tk in target.replace(',', ' ').split() if f'stocks/{tk}' not in syms]
+            if miss: notes.append(f"종목 {' '.join(miss)} 1분봉 없음 — 그 종목 반응 미계산")
         if p0 is None: notes.append('사건 직전 5분 안에 1분봉 없음 — 계산 안 함')
         pend = False
         for n in (5, 30, 60):

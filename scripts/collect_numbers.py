@@ -1,5 +1,5 @@
 """data/ 시세 수집 (2026-11-29 신설) — 일봉 OHLCV + 분봉(1·5·60분)
-사용: python scripts/collect_numbers.py            (평소: 일봉 최근 1개월·분봉 보관 기간 전체를 받아 덧붙임)
+사용: python scripts/collect_numbers.py            (평소: 일봉 최근 1개월·분봉 보관 기간 전체를 받아 덛붙임)
       python scripts/collect_numbers.py --backfill (처음 한 번: 일봉을 가장 오래된 날부터)
 파일
 - data/daily/<이름>.csv, data/daily/stocks/<티커>.csv : date,open,high,low,close,volume,fetched_utc
@@ -8,8 +8,9 @@
     · 아직 끝나지 않은 오늘 봉은 저장하지 않음
 - data/daily/_events/<이름>.csv : date,type(div/split),value,fetched_utc  (배당·액면분할)
 - data/intraday/1m/<이름>/<UTC날짜>.csv : ts_utc,open,high,low,close,volume  (야후 1분봉 약 30일 보관 → 매 실행 30일 전체 확인)
+- data/intraday/1m/stocks/<티커>/<UTC날짜>.csv : 상위·관심 종목 1분봉(장 전·장 후 포함, 2026-12-02부터)
 - data/intraday/5m/<이름>/<YYYY-MM>.csv, data/intraday/60m/<이름>/<YYYY>.csv : 같은 열 (5분봉 약 60일·60분봉 약 2년 보관)
-    · 분봉은 같은 시각이면 먼저 받은 값 유지, 마지막 3분 안의 봉은 아직 바뀔 수 있어 저장하지 않음
+    · 분봉은 같은 시각이면 먼저 받은 값 유지, 마지막 3분 안의 봉은 아직 바뀜 수 있어 저장하지 않음
 """
 import sys, os, time, datetime as dt, traceback
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -57,11 +58,12 @@ def daily(sym, name, sub=''):
             write_csv(pe, ECOLS, sorted(old + newe, key=lambda r: (r['date'], r['type'])))
     return f'{len(ded)}일 받음 +{add} 고침{rev} ({min(ded) if ded else "-"}~{max(ded) if ded else "-"})'
 
-def intraday(sym, name):
+def intraday(sym, name, only_1m=False):
     res = {}
-    pp = 'true' if sym in PREPOST else 'false'
-    # 1분봉: 30일 전부터 7일 구간씩
+    pp = 'true' if (sym in PREPOST or only_1m) else 'false'
+    # 1분봉: 30일 전부터 7일 구간씩 (종목 1분봉은 이미 받은 폴더가 있으면 최근 6일만 — 한 번 요청, 실행 시간 절약)
     start = now_ts - 29 * 86400 + 600; got = {}
+    if only_1m and os.path.isdir(os.path.join(NUM, 'intraday', '1m', name)): start = now_ts - 6 * 86400
     while start < now_ts:
         end = min(start + 7 * 86400, now_ts)
         try:
@@ -71,6 +73,9 @@ def intraday(sym, name):
             res.setdefault('1m_err', []).append(str(e)[:80])
         start = end; time.sleep(0.4)
     res['1m'] = save_intra(got, '1m', name, lambda t: dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime('%Y-%m-%d'))
+    if only_1m:
+        if not got and res.get('1m_err'): raise RuntimeError('1분봉 모두 못 받음: ' + ' / '.join(res['1m_err'])[:150])
+        return res
     first60 = not os.path.isdir(os.path.join(NUM, 'intraday', '60m', name))   # 처음이면 60분봉 2년치 전부
     for itv, rng, fmt in (('5m', '60d', '%Y-%m'), ('60m', '730d' if (BACKFILL or first60) else '1mo', '%Y')):
         try:
@@ -84,7 +89,7 @@ def intraday(sym, name):
 def save_intra(got, itv, name, bucket):
     groups = {}
     for t, (ts, o, h, l, c, v) in got.items():
-        if ts > now_ts - 180: continue        # 마지막 3분은 아직 바뀔 수 있음
+        if ts > now_ts - 180: continue        # 마지막 3분은 아직 바뀜 수 있음
         groups.setdefault(bucket(ts), []).append({'ts_utc': dt.datetime.fromtimestamp(ts, dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
                                                   'open': num(o), 'high': num(h), 'low': num(l), 'close': num(c),
                                                   'volume': '' if v is None else str(int(v))})
@@ -102,6 +107,8 @@ def job(label, f, *a):
 
 if __name__ == '__main__':
     for sym, name in INTRA.items(): job(f'분봉 {name}', intraday, sym, name)   # 사라지는 것부터
+    # 2026-12-02: 상위·관심 종목 1분봉(장 전·장 후 포함) — 종목 사건의 그 종목 주가 반응 계산용(news_reactions.py). 5·60분봉은 받지 않음
+    for sym in STOCKS: job(f'분봉 stocks/{sym}', intraday, sym, f'stocks/{sym}', True)
     for sym, (name, _) in DAILY.items(): job(f'일봉 {name}', daily, sym, name)
     for sym in STOCKS: job(f'일봉 stocks/{sym}', daily, sym, sym, 'stocks')
     p = path('_log', 'status.csv')
