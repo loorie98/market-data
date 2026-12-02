@@ -23,7 +23,7 @@ from numbers_common import NUM, STOCKS
 NOW = dt.datetime.now(dt.timezone.utc)
 FETCHED = NOW.strftime('%Y-%m-%dT%H:%M:%SZ')
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'}
-SEC_UA = {'User-Agent': 'loorie98 market-data research actions@users.noreply.github.com', 'Accept-Encoding': 'gzip, deflate'}   # SEC 요구: 연락처 있는 User-Agent
+SEC_UA = {'User-Agent': 'loorie98 actions@users.noreply.github.com', 'Accept-Encoding': 'gzip, deflate'}   # SEC 요구: 연락처 있는 User-Agent
 FKEY = os.environ.get('FINNHUB_API_KEY') or ''
 SECRETS = [k for k in (FKEY, os.environ.get('FRED_API_KEY') or '') if len(k) >= 8]
 NEWS = os.path.join(NUM, 'news')
@@ -117,14 +117,20 @@ def finnhub():
 
 # 4) SEC — 8-K(미국)·6-K(해외 상장 TSM 등) 접수 시각. 비상장(ANT 등)은 CIK 없음 → 건너뜀(실패 아님)
 sec_rows = []
+# 회사 번호(CIK) — 2026-12-02 첫 실행에서 www.sec.gov 회사 목록이 403이라 미리 적어 둠. 받은 공시 묶음의 tickers 에 그 종목이 있을 때만 씀(번호가 틀리면 버림)
+CIK = {'AAPL': '0000320193', 'MSFT': '0000789019', 'NVDA': '0001045810', 'GOOGL': '0001652044', 'AMZN': '0001018724', 'AMD': '0000002488',
+       'MU': '0000723125', 'TSLA': '0001318605', 'META': '0001326801', 'WMT': '0000104169', 'AVGO': '0001730168', 'COST': '0000909832',
+       'CSCO': '0000858877', 'PLTR': '0001321655', 'ORCL': '0001341439', 'CRWV': '0001769628', 'TSM': '0001046179'}
 def sec():
-    try: tick = {v['ticker'].upper(): str(v['cik_str']).zfill(10) for v in get('https://www.sec.gov/files/company_tickers.json', headers=SEC_UA).json().values()}
-    except Exception as e: fail('news_sec', 'tickers', e); return
+    tick = dict(CIK)
+    try: tick.update({v['ticker'].upper(): str(v['cik_str']).zfill(10) for v in get('https://www.sec.gov/files/company_tickers.json', headers=SEC_UA, retry=0).json().values() if v['ticker'].upper() in STOCKS})
+    except Exception as e: detail.setdefault('news_sec', {})['tickers'] = 'ok 회사 목록 못 받음 → 미리 적어 둔 번호 사용 (' + _clean(e)[:80] + ')'
     for t in STOCKS:
         cik = tick.get(t)
-        if not cik: detail.setdefault('news_sec', {})[t] = 'ok 0 (SEC 등록 종목 아님)'; continue
+        if not cik: detail.setdefault('news_sec', {})[t] = 'ok 0 (SEC 번호 없음 — 비상장 또는 미확인)'; continue
         try:
             j = get(f'https://data.sec.gov/submissions/CIK{cik}.json', headers=SEC_UA).json()
+            if t not in [x.upper() for x in j.get('tickers', [])]: raise ValueError(f"번호 {cik} 의 종목이 {j.get('tickers')} — {t} 아님")
             r = j['filings']['recent']; n = 0
             for i in range(min(len(r['form']), 60)):
                 if r['form'][i] not in ('8-K', '8-K/A', '6-K', '6-K/A'): continue
