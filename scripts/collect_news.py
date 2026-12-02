@@ -5,11 +5,11 @@
     yahoo      야후 파이낸스 뉴스 검색(종목별)                 시각 단계 5(추정)
     marketwatch 마켓워치 속보 RSS(mw_bulletins)               5
     fed        연준 보도자료 RSS(press_all)                    1(공식)
-    sec        SEC 공시 접수 시각(8-K·6-K, 상위 15 + 관심 종목)  2(접수 시각)
+    sec        SEC 공시 접수 시각(8-K·6-K) — GitHub 서버에서 403이라 실행 안 함(예약 작업 WebFetch로)  2(접수 시각)
     finnhub    Finnhub 시장 일반 뉴스 + 회사 뉴스               5 (키: GitHub Secrets FINNHUB_API_KEY — 워크플로 env에 있어야 함)
 - 저장:
     data/news/articles/<발행 UTC 날짜>.csv : id,published_utc,source,publisher,title,url,tickers,time_stage,fetched_utc
-        id = 출처 + 출처 고유번호(없으면 주소) — 같은 id는 한 번만(제목·시각이 바뀌면 새 줄로 덛붙임)
+        id = 출처 + 출처 고유번호(없으면 주소) — 같은 id는 한 번만(제목·시각이 바뀌면 새 줄로 추가)
     data/news/sec_filings.csv : accession,ticker,cik,form,items,accepted_utc,filing_date,url,fetched_utc
     data/_log/news_status.csv : run_utc,detail(JSON: 출처별 ok 건수 / fail 사유) → run_alerts.py 가 읽어 경고
 - 키: 요청 머리글(X-Finnhub-Token)로만 보냄. 주소·머리글·오류 문구에 키가 남지 않게 _clean 으로 가림. 저장 전 secret_guard 가 한 번 더 검사
@@ -176,7 +176,8 @@ def save_sec():
     return len(new)
 
 if __name__ == '__main__':
-    for f in (yahoo, rss, finnhub, sec):
+    # SEC는 GitHub 서버에서 403(2026-12-02 두 번 시험: 회사 목록·공시 묶음 모두) → 코드 수집에서 뺀. 공시 접수 시각은 예약 작업(Claude WebFetch)이 확인
+    for f in (yahoo, rss, finnhub):
         try: f()
         except Exception as e: fail('news_' + f.__name__, 'all', e)
     na, ns = save_articles(), save_sec()
