@@ -1,3 +1,5 @@
-run_start_utc,request_id,source,item,error,consecutive,where
-2026-12-02T06:14:35Z,20261202T061228Z-재무부수정,options_qqq_spy,QQQ,stale,1,scripts/collect.py options()
-2026-12-02T06:14:35Z,20261202T061228Z-재무부수정,options_qqq_spy,SPY,stale,1,scripts/collect.py options()
+run_start_utc,request_id,level,source,item,error,consecutive,where
+2026-12-02T06:14:35Z,20261202T061228Z-재무부수정,info,options_qqq_spy,QQQ,stale,1,scripts/collect.py options()
+2026-12-02T06:14:35Z,20261202T061228Z-재무부수정,info,options_qqq_spy,SPY,stale,1,scripts/collect.py options()
+2026-12-02T09:37:07Z,20261202T093328Z-휴장일정리,info,options_qqq_spy,QQQ,"야후 미결제약정 0(미국 새벽 미갱신) — 이번 회차 계산값 없음, 정상적으로 생김",2,scripts/collect.py options()
+2026-12-02T09:37:07Z,20261202T093328Z-휴장일정리,info,options_qqq_spy,SPY,"야후 미결제약정 0(미국 새벽 미갱신) — 이번 회차 계산값 없음, 정상적으로 생김",2,scripts/collect.py options()
