@@ -3,3 +3,7 @@ run_start_utc,request_id,level,source,item,error,consecutive,where
 2026-12-02T06:14:35Z,20261202T061228Z-재무부수정,info,options_qqq_spy,SPY,stale,1,scripts/collect.py options()
 2026-12-02T09:37:07Z,20261202T093328Z-휴장일정리,info,options_qqq_spy,QQQ,"야후 미결제약정 0(미국 새벽 미갱신) — 이번 회차 계산값 없음, 정상적으로 생김",2,scripts/collect.py options()
 2026-12-02T09:37:07Z,20261202T093328Z-휴장일정리,info,options_qqq_spy,SPY,"야후 미결제약정 0(미국 새벽 미갱신) — 이번 회차 계산값 없음, 정상적으로 생김",2,scripts/collect.py options()
+2026-12-02T09:55:36Z,20261202T095205Z-뉴스취합,info,options_qqq_spy,QQQ,"야후 미결제약정 0(미국 새벽 미갱신) — 이번 회차 계산값 없음, 정상적으로 생김",3,scripts/collect.py options()
+2026-12-02T09:55:36Z,20261202T095205Z-뉴스취합,info,options_qqq_spy,SPY,"야후 미결제약정 0(미국 새벽 미갱신) — 이번 회차 계산값 없음, 정상적으로 생김",3,scripts/collect.py options()
+2026-12-02T09:55:36Z,20261202T095205Z-뉴스취합,fail,news_finnhub,key,fail FINNHUB_API_KEY 없음 — .github/workflows/collect.yml 의 env 에 FINNHUB_API_KEY 줄 추가 필요(원장님),1,scripts/collect_news.py finnhub() · 키는 .github/workflows/collect.yml env
+2026-12-02T09:55:36Z,20261202T095205Z-뉴스취합,fail,news_sec,tickers,fail HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json,1,scripts/collect_news.py sec()

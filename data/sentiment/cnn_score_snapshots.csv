@@ -101,6 +101,8 @@ cnn_timestamp,indicator,score,rating,previous_close,fetched_utc
 1796173200000.0,junk_bond_demand,31.2,fear,,2026-12-02T05:10:07Z
 1796202691000.0,market_volatility_vix,50,neutral,,2026-12-02T09:37:15Z
 1796202691000.0,market_volatility_vix_50,50,neutral,,2026-12-02T09:37:15Z
+1796203501000.0,market_volatility_vix,50,neutral,,2026-12-02T09:55:48Z
+1796203501000.0,market_volatility_vix_50,50,neutral,,2026-12-02T09:55:48Z
 2026-11-23T23:59:56+00:00,fear_greed,16.965863,extreme fear,9.673684,2026-11-24T02:58:17Z
 2026-11-24T01:00:00+00:00,fear_greed,16.965863,extreme fear,16.965863,2026-11-24T08:06:58Z
 2026-11-24T08:50:31+00:00,fear_greed,17.375092,extreme fear,16.965863,2026-11-24T10:02:14Z
@@ -125,3 +127,4 @@ cnn_timestamp,indicator,score,rating,previous_close,fetched_utc
 2026-12-01T22:50:13+00:00,fear_greed,34.971429,fear,29.085714,2026-12-01T23:18:07Z
 2026-12-02T01:00:00+00:00,fear_greed,34.857143,fear,34.971429,2026-12-02T05:10:07Z
 2026-12-02T09:11:31+00:00,fear_greed,30.8,fear,34.971429,2026-12-02T09:37:15Z
+2026-12-02T09:25:01+00:00,fear_greed,30.8,fear,34.971429,2026-12-02T09:55:48Z

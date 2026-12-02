@@ -1,9 +1,10 @@
 파일,설명,출처,줄수,시작,마지막,마지막_받은시각
-_log/alerts.csv,,,2,2026-12-02T06:14:35Z,2026-12-02T06:14:35Z,
-_log/collect_py_status.csv,collect.py(CNN·FRED·Cboe·옵션 등) 회차별 성공·실패,자체,31,2026-11-24T02:58:17+00:00,2026-12-02T09:37:15+00:00,
+_log/alerts.csv,,,4,2026-12-02T06:14:35Z,2026-12-02T09:37:07Z,
+_log/collect_py_status.csv,collect.py(CNN·FRED·Cboe·옵션 등) 회차별 성공·실패,자체,32,2026-11-24T02:58:17+00:00,2026-12-02T09:55:48+00:00,
 _log/migration_check.csv,"옛 data/ 자료를 이 저장소로 옮길 때의 대조표(2026-11-29, 기록용)",자체,67,CNN 세부 종합점수,풋/콜 TOTAL,
-_log/runs.csv,,,2,2026-12-02T05:09:55Z,2026-12-02T06:14:35Z,
-_log/status.csv,collect_numbers.py 시세 수집 회차별 성공·실패,자체,10,2026-11-28T17:26:15Z,2026-12-02T09:38:28Z,
+_log/news_status.csv,,,1,2026-12-02T09:58:10Z,2026-12-02T09:58:10Z,
+_log/runs.csv,,,3,2026-12-02T05:09:55Z,2026-12-02T09:37:07Z,
+_log/status.csv,collect_numbers.py 시세 수집 회차별 성공·실패,자체,11,2026-11-28T17:26:15Z,2026-12-02T09:57:02Z,
 breadth/n100_breadth.csv,"나스닥100 시장 폭(20·50·200일선 위 비율, 상승·하락 종목 수)",야후 종목 일봉 → 자체 계산,6033,2003-01-02,2026-12-01,2026-12-02T05:10:07Z
 daily/BTC.csv,비트코인 일봉(시가·고가·저가·종가·거래량),야후 차트 API,4459,2014-09-17,2026-12-01,2026-12-02T09:38:28Z
 daily/BZ.csv,브렌트 원유 선물 일봉(시가·고가·저가·종가·거래량),야후 차트 API,4817,2007-07-30,2026-12-01,2026-12-02T05:11:32Z
@@ -138,34 +139,58 @@ manual/tga.csv,TGA 백만$ — 손으로 적던 기록,보고서 작업 중 기�
 manual/two_official.csv,"2년물(재무부 공식, 11/23은 입찰 낙찰 4.700 근사) — 손으로 적던 기록",보고서 작업 중 기사·화면 확인,6,2026-11-16,2026-11-23,2026-11-28T17:26:15Z
 manual/vx_gap.csv,VX 근월물 − VIX — 손으로 적던 기록,보고서 작업 중 기사·화면 확인,2,2026-11-20,2026-11-23,2026-11-28T17:26:15Z
 manual/walcl.csv,연준 총자산 백만$ — 손으로 적던 기록,보고서 작업 중 기사·화면 확인,7,2026-10-07,2026-11-18,2026-11-28T17:26:15Z
+news/articles/2026-10-08.csv,,,1,fed:https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261008a.htm,fed:https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261008a.htm,2026-12-02T09:58:10Z
+news/articles/2026-10-09.csv,,,1,fed:https://www.federalreserve.gov/newsevents/pressreleases/other20261009a.htm,fed:https://www.federalreserve.gov/newsevents/pressreleases/other20261009a.htm,2026-12-02T09:58:10Z
+news/articles/2026-10-13.csv,,,1,fed:https://www.federalreserve.gov/newsevents/pressreleases/monetary20261013a.htm,fed:https://www.federalreserve.gov/newsevents/pressreleases/monetary20261013a.htm,2026-12-02T09:58:10Z
+news/articles/2026-10-15.csv,,,1,yahoo:804324a2-2e5f-45eb-bcc0-1e31e766dbb7,yahoo:804324a2-2e5f-45eb-bcc0-1e31e766dbb7,2026-12-02T09:58:10Z
+news/articles/2026-10-16.csv,,,1,fed:https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261016a.htm,fed:https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261016a.htm,2026-12-02T09:58:10Z
+news/articles/2026-10-19.csv,,,1,yahoo:e272d7c6-6afa-458b-8a63-a5788663a9d4,yahoo:e272d7c6-6afa-458b-8a63-a5788663a9d4,2026-12-02T09:58:10Z
+news/articles/2026-10-23.csv,,,1,yahoo:3f3b6cdc-2123-47e5-8bb4-f5ea84cc7921,yahoo:3f3b6cdc-2123-47e5-8bb4-f5ea84cc7921,2026-12-02T09:58:10Z
+news/articles/2026-10-28.csv,,,1,fed:https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm,fed:https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm,2026-12-02T09:58:10Z
+news/articles/2026-10-29.csv,,,1,fed:https://www.federalreserve.gov/newsevents/pressreleases/orders20261029a.htm,fed:https://www.federalreserve.gov/newsevents/pressreleases/orders20261029a.htm,2026-12-02T09:58:10Z
+news/articles/2026-11-05.csv,,,1,fed:https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261105a.htm,fed:https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261105a.htm,2026-12-02T09:58:10Z
+news/articles/2026-11-09.csv,,,1,fed:https://www.federalreserve.gov/newsevents/pressreleases/orders20261109a.htm,fed:https://www.federalreserve.gov/newsevents/pressreleases/orders20261109a.htm,2026-12-02T09:58:10Z
+news/articles/2026-11-12.csv,,,3,fed:https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261112a.htm,fed:https://www.federalreserve.gov/newsevents/pressreleases/other20261112a.htm,2026-12-02T09:58:10Z
+news/articles/2026-11-13.csv,,,1,fed:https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261113a.htm,fed:https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261113a.htm,2026-12-02T09:58:10Z
+news/articles/2026-11-18.csv,,,1,fed:https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm,fed:https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm,2026-12-02T09:58:10Z
+news/articles/2026-11-19.csv,,,1,fed:https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261119a.htm,fed:https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261119a.htm,2026-12-02T09:58:10Z
+news/articles/2026-11-20.csv,,,2,fed:https://www.federalreserve.gov/newsevents/pressreleases/other20261120a.htm,fed:https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm,2026-12-02T09:58:10Z
+news/articles/2026-11-24.csv,,,1,fed:https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm,fed:https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm,2026-12-02T09:58:10Z
+news/articles/2026-11-25.csv,,,2,fed:https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm,fed:https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm,2026-12-02T09:58:10Z
+news/articles/2026-11-27.csv,,,1,yahoo:5a2034a3-015a-48ca-baa4-7b5018fe84b9,yahoo:5a2034a3-015a-48ca-baa4-7b5018fe84b9,2026-12-02T09:58:10Z
+news/articles/2026-11-30.csv,,,16,yahoo:0d5af029-c4e9-34b9-bbff-4f2dd65afa59,yahoo:f9de8af4-e6fa-39a0-95df-2d6bd032b73d,2026-12-02T09:58:10Z
+news/articles/2026-12-01.csv,,,190,fed:https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm,yahoo:ff1a2efa-525e-3fe2-99ca-cf8f386cf964,2026-12-02T09:58:10Z
+news/articles/2026-12-02.csv,,,119,marketwatch:aa7ee21f-cd71-4bed-9823-14f50ac10719,yahoo:fd91baa1-b958-3bad-ae68-31badf67fada,2026-12-02T09:58:10Z
+news/sec_filings.csv,,,0,,,
+news/spikes.csv,,,6,NQ,NQ,
 options/qqq_spy_daily.csv,QQQ·SPY 옵션 자체 계산(감마 플립·풋 월·콜 월·Net GEX·풋/콜) — 수집 회차별 한 줄,야후 옵션 목록 → 자체 계산(추정),48,2026-11-24T02:58Z,2026-12-02T05:10+00:00,2026-12-02T05:10:07Z
-sentiment/cnn_fear_greed_history.csv,"CNN 공포탐욕 종합·세부 지표 일별 원값(약 1년, 회차마다 덧붙임)",CNN dataviz graphdata,2924,2025-10-20,2026-12-02,2026-12-02T09:37:15Z
-sentiment/cnn_score_snapshots.csv,CNN 종합·세부 점수 — 수집 회차별 그때 값,CNN dataviz graphdata,126,1795467599000.0,2026-12-02T09:11:31+00:00,2026-12-02T09:37:15Z
+sentiment/cnn_fear_greed_history.csv,"CNN 공포탐욕 종합·세부 지표 일별 원값(약 1년, 회차마다 덧붙임)",CNN dataviz graphdata,2928,2025-10-20,2026-12-02,2026-12-02T09:55:48Z
+sentiment/cnn_score_snapshots.csv,CNN 종합·세부 점수 — 수집 회차별 그때 값,CNN dataviz graphdata,129,1795467599000.0,2026-12-02T09:25:01+00:00,2026-12-02T09:55:48Z
 sentiment/cnn_sub_scores.csv,CNN 세부 7개 점수 — 거래일별 마감 점수(확정·잠정 표시),"CNN(수집기가 매일 모음, 11/20~)",16,2026-11-20,2026-12-01,2026-12-02T09:37:15Z
 sentiment/putcall.csv,Cboe 풋/콜 비율(시장 전체·지수·ETP·주식 등),Cboe 일일 통계,3322,2026-05-12,2026-12-01,2026-12-02T05:10:07Z
 sentiment/vx_front.csv,VIX 선물 근월물 정산가,Cboe VX 과거 CSV,364,2025-06-23,2026-12-01,2026-12-02T06:14:47Z
-sentiment/vx_settlement.csv,VIX 선물 만기별 정산가(최근 5영업일씩),Cboe 정산 CSV,138,2026-11-18,2026-12-01,2026-12-01T23:18:07Z
-intraday/1m/DXY/,"DXY 1m봉 — 파일 29개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,28259,2026-10-30T17:37:00Z,2026-12-02T09:29:02Z,
-intraday/1m/ES/,"ES 1m봉 — 파일 29개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,28746,2026-10-30T17:37:00Z,2026-12-02T09:28:32Z,
+sentiment/vx_settlement.csv,VIX 선물 만기별 정산가(최근 5영업일씩),Cboe 정산 CSV,124,2026-11-18,2026-12-01,2026-12-01T23:18:07Z
+intraday/1m/DXY/,"DXY 1m봉 — 파일 29개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,28278,2026-10-30T17:37:00Z,2026-12-02T09:47:37Z,
+intraday/1m/ES/,"ES 1m봉 — 파일 29개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,28766,2026-10-30T17:37:00Z,2026-12-02T09:47:05Z,
 intraday/1m/KQ11/,"KQ11 1m봉 — 파일 23개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,8206,2026-11-02T00:00:00Z,2026-12-02T06:00:00Z,
 intraday/1m/KS11/,"KS11 1m봉 — 파일 23개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,8204,2026-11-02T00:00:00Z,2026-12-02T06:00:00Z,
-intraday/1m/NQ/,"NQ 1m봉 — 파일 29개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,28748,2026-10-30T17:37:00Z,2026-12-02T09:28:28Z,
-intraday/1m/QQQ/,"QQQ 1m봉 — 파일 27개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,19858,2026-10-30T17:37:00Z,2026-12-02T09:35:00Z,
-intraday/1m/SPY/,"SPY 1m봉 — 파일 27개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,19506,2026-10-30T17:37:00Z,2026-12-02T09:35:00Z,
-intraday/1m/ZT/,"ZT 1m봉 — 파일 29개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,26364,2026-10-30T17:37:00Z,2026-12-02T09:28:28Z,
-intraday/5m/DXY/,"DXY 5m봉 — 파일 4개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,13872,2026-09-18T04:00:00Z,2026-12-02T09:29:02Z,
-intraday/5m/ES/,"ES 5m봉 — 파일 4개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,14191,2026-09-18T04:05:00Z,2026-12-02T09:28:34Z,
+intraday/1m/NQ/,"NQ 1m봉 — 파일 29개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,28768,2026-10-30T17:37:00Z,2026-12-02T09:47:03Z,
+intraday/1m/QQQ/,"QQQ 1m봉 — 파일 27개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,19876,2026-10-30T17:37:00Z,2026-12-02T09:54:00Z,
+intraday/1m/SPY/,"SPY 1m봉 — 파일 27개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,19525,2026-10-30T17:37:00Z,2026-12-02T09:54:00Z,
+intraday/1m/ZT/,"ZT 1m봉 — 파일 29개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,26383,2026-10-30T17:37:00Z,2026-12-02T09:47:19Z,
+intraday/5m/DXY/,"DXY 5m봉 — 파일 4개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,13877,2026-09-18T04:00:00Z,2026-12-02T09:47:38Z,
+intraday/5m/ES/,"ES 5m봉 — 파일 4개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,14196,2026-09-18T04:05:00Z,2026-12-02T09:47:05Z,
 intraday/5m/KQ11/,"KQ11 5m봉 — 파일 4개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,4525,2026-09-01T00:00:00Z,2026-12-02T06:00:00Z,
 intraday/5m/KS11/,"KS11 5m봉 — 파일 4개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,4500,2026-09-01T00:00:00Z,2026-12-02T06:00:00Z,
-intraday/5m/NQ/,"NQ 5m봉 — 파일 4개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,14189,2026-09-18T04:05:00Z,2026-12-02T09:28:28Z,
-intraday/5m/QQQ/,"QQQ 5m봉 — 파일 4개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,11387,2026-09-03T08:00:00Z,2026-12-02T09:35:00Z,
-intraday/5m/SPY/,"SPY 5m봉 — 파일 4개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,11225,2026-09-03T08:00:00Z,2026-12-02T09:35:00Z,
-intraday/5m/ZT/,"ZT 5m봉 — 파일 4개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,14152,2026-09-18T04:00:00Z,2026-12-02T09:28:28Z,
-intraday/60m/DXY/,"DXY 60m봉 — 파일 3개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,14326,2024-07-08T04:00:00Z,2026-12-02T09:29:04Z,
-intraday/60m/ES/,"ES 60m봉 — 파일 3개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,13738,2024-07-08T04:00:00Z,2026-12-02T09:28:34Z,
+intraday/5m/NQ/,"NQ 5m봉 — 파일 4개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,14194,2026-09-18T04:05:00Z,2026-12-02T09:47:05Z,
+intraday/5m/QQQ/,"QQQ 5m봉 — 파일 4개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,11390,2026-09-03T08:00:00Z,2026-12-02T09:50:00Z,
+intraday/5m/SPY/,"SPY 5m봉 — 파일 4개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,11228,2026-09-03T08:00:00Z,2026-12-02T09:50:00Z,
+intraday/5m/ZT/,"ZT 5m봉 — 파일 4개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,14157,2026-09-18T04:00:00Z,2026-12-02T09:47:19Z,
+intraday/60m/DXY/,"DXY 60m봉 — 파일 3개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,14327,2024-07-08T04:00:00Z,2026-12-02T09:47:38Z,
+intraday/60m/ES/,"ES 60m봉 — 파일 3개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,13739,2024-07-08T04:00:00Z,2026-12-02T09:47:08Z,
 intraday/60m/KQ11/,"KQ11 60m봉 — 파일 4개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,4373,2023-11-28T00:00:00Z,2026-12-02T06:00:00Z,
 intraday/60m/KS11/,"KS11 60m봉 — 파일 4개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,4371,2023-11-28T00:00:00Z,2026-12-02T06:00:00Z,
-intraday/60m/NQ/,"NQ 60m봉 — 파일 3개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,13735,2024-07-08T04:00:00Z,2026-12-02T09:28:28Z,
+intraday/60m/NQ/,"NQ 60m봉 — 파일 3개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,13736,2024-07-08T04:00:00Z,2026-12-02T09:47:05Z,
 intraday/60m/QQQ/,"QQQ 60m봉 — 파일 3개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,12075,2024-01-02T09:00:00Z,2026-12-02T09:00:00Z,
 intraday/60m/SPY/,"SPY 60m봉 — 파일 3개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,12109,2024-01-02T09:00:00Z,2026-12-02T09:00:00Z,
-intraday/60m/ZT/,"ZT 60m봉 — 파일 3개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,13690,2024-07-08T04:00:00Z,2026-12-02T09:28:28Z,
+intraday/60m/ZT/,"ZT 60m봉 — 파일 3개(1분봉=UTC 날짜별, 5분봉=월별, 60분봉=연도별)",야후 차트 API,13691,2024-07-08T04:00:00Z,2026-12-02T09:47:19Z,
