@@ -12,7 +12,9 @@ WHERE = {   # 고칠 곳 안내
     'yahoo_daily': 'scripts/collect.py yahoo_daily()', 'cnn_fear_greed': 'scripts/collect.py cnn()', 'fred': 'scripts/collect.py fred()',
     'treasury_par_yield': 'scripts/collect.py treasury()', 'cboe_vx_settlement': 'scripts/collect.py cboe_vx()', 'cboe_putcall': 'scripts/collect.py cboe_pc()',
     'nyfed_rrp': 'scripts/collect.py rrp()', 'options_qqq_spy': 'scripts/collect.py options()', 'backfill_cboe_putcall': 'scripts/collect.py backfill_pc()',
-    'backfill_vx_front': 'scripts/collect.py backfill_vx()', 'yahoo_numbers': 'scripts/collect_numbers.py', 'step': 'scripts/run.sh 단계 (data/_log/run_log.txt 참고)'}
+    'backfill_vx_front': 'scripts/collect.py backfill_vx()', 'yahoo_numbers': 'scripts/collect_numbers.py',
+    'news_yahoo': 'scripts/collect_news.py yahoo()', 'news_marketwatch': 'scripts/collect_news.py rss()', 'news_fed': 'scripts/collect_news.py rss()',
+    'news_finnhub': 'scripts/collect_news.py finnhub() · 키는 .github/workflows/collect.yml env', 'news_sec': 'scripts/collect_news.py sec()', 'step': 'scripts/run.sh 단계 (data/_log/run_log.txt 참고)'}
 
 def rows(p):
     try: return list(csv.DictReader(open(p, encoding='utf-8')))
@@ -42,6 +44,17 @@ if not lastn or lastn['run_utc'][:19] < START[:19]:
     found.append(('step', 'collect_numbers.py', '이번 회차의 야후 일봉·분봉 결과 기록이 없음(도중에 멈춤?)'))
 elif lastn.get('fail') not in ('', '0'):
     found.append(('yahoo_numbers', '', f"실패 {lastn['fail']}건 · {lastn.get('fail_detail', '')}"))
+# 2-B) collect_news.py — 출처별 결과(2026-12-02 뉴스 취합)
+nw = rows(f'{LOG}/news_status.csv')
+lastw = nw[-1] if nw else None
+if not lastw or lastw['run_utc'][:19] < START[:19]:
+    found.append(('step', 'collect_news.py', '이번 회차의 뉴스 수집 결과 기록이 없음(도중에 멈춤?)'))
+else:
+    try: wd = json.loads(lastw.get('detail') or '{}')
+    except Exception: wd = {}
+    for src, d in wd.items():
+        for item, v in (d or {}).items():
+            if not str(v).startswith('ok'): found.append((src, item, str(v)))
 # 3) 단계 종료 코드(run.sh 가 넘김)
 import re
 for name, code in re.findall(r'(\S+) exit=(\d+)', STEPFAIL):

@@ -5,6 +5,7 @@
 #   지난 회차를 이어 쓰는 파일(CNN 세부 모음·풋/콜 과거·시장 폭·옵션 직전 값)은 실행 처음에 data/에서 되살림(numbers_to_work.py).
 # 2026-12-02 수집 요청(신호) 방식: Claude 예약 작업이 scripts/_trigger/request.json 을 올리면(push) 바로 이 실행이 시작됨.
 #   요청 번호는 data/_log/runs.csv(회차마다 한 줄: 계기·요청 번호·시작·끝·실패)에 남고, Claude 쪽 claude/수집요청.py 가 그 줄을 보고 끝났는지 압니다.
+# 2026-12-02 뉴스 취합 1단계: collect_news.py(기사·공시 → data/news/) + news_spikes.py(가격 급변). Finnhub 키는 워크플로 env에 FINNHUB_API_KEY 가 있어야 쓰임
 # 모든 출력은 data/_log/run_log.txt 에도 남김(Claude가 실행 기록 화면 없이도 원인을 볼 수 있게)
 set -u
 export MD_WORK=/tmp/md_work
@@ -51,6 +52,12 @@ LOG=data/_log/run_log.txt
   echo "--- collect_numbers.py (일봉 OHLCV·분봉 1/5/60분)"
   python scripts/collect_numbers.py 2>&1 | tail -120
   echo "collect_numbers exit=${PIPESTATUS[0]}"
+  echo "--- collect_news.py (뉴스: 야후·마켓워치·연준·SEC·Finnhub → data/news/)"
+  python scripts/collect_news.py 2>&1 | tail -40
+  echo "collect_news exit=${PIPESTATUS[0]}"
+  echo "--- news_spikes.py (나스닥100 선물 5분 급변 탐지 → data/news/spikes.csv)"
+  python scripts/news_spikes.py 2>&1 | tail -20
+  echo "news_spikes exit=${PIPESTATUS[0]}"
   python scripts/numbers_catalog.py 2>&1 | tail -5
 } > /tmp/run_log.txt 2>&1
 cat /tmp/run_log.txt
