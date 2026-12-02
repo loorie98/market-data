@@ -30,3 +30,5 @@ run_start_utc,request_id,level,source,item,error,consecutive,where
 2026-12-02T10:05:26Z,20261202T100403Z-SEC제외,info,options_qqq_spy,QQQ,"야후 미결제약정 0(미국 새벽 미갱신) — 이번 회차 계산값 없음, 정상적으로 생김",5,scripts/collect.py options()
 2026-12-02T10:05:26Z,20261202T100403Z-SEC제외,info,options_qqq_spy,SPY,"야후 미결제약정 0(미국 새벽 미갱신) — 이번 회차 계산값 없음, 정상적으로 생김",5,scripts/collect.py options()
 2026-12-02T10:05:26Z,20261202T100403Z-SEC제외,fail,news_finnhub,key,fail FINNHUB_API_KEY 없음 — .github/workflows/collect.yml 의 env 에 FINNHUB_API_KEY 줄 추가 필요(원장님),3,scripts/collect_news.py finnhub() · 키는 .github/workflows/collect.yml env
+2026-12-02T10:57:37Z,20261202T105553Z-반응계산,info,options_qqq_spy,QQQ,"야후 미결제약정 0(미국 새벽 미갱신) — 이번 회차 계산값 없음, 정상적으로 생김",6,scripts/collect.py options()
+2026-12-02T10:57:37Z,20261202T105553Z-반응계산,info,options_qqq_spy,SPY,"야후 미결제약정 0(미국 새벽 미갱신) — 이번 회차 계산값 없음, 정상적으로 생김",6,scripts/collect.py options()

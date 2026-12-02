@@ -1,5 +1,5 @@
 {
- "run_utc": "2026-12-02T10:06:52+00:00",
+ "run_utc": "2026-12-02T10:58:50+00:00",
  "rebuild": false,
  "members_source": "github.com/jmccarrell/n100tickers (MIT) + data/ref/n100_changes_extra.json",
  "members_years": [
@@ -16,14 +16,14 @@
  "last": [
   "2026-12-01",
   101,
-  101,
-  62.4,
-  47.5,
-  47.5,
-  73,
+  100,
+  63.0,
+  48.0,
+  48.0,
+  72,
   28,
   0,
-  76.9
+  74.8
  ],
  "note": "옛 종목 일부는 야후에 주가가 없어 빠짐 — priced/n(커버리지)이 낮은 해(대략 2017년 이전)는 참고만"
 }
