@@ -1,0 +1,7 @@
+{
+ "id": "20261202T050918Z-시험",
+ "requested_utc": "2026-12-02T05:09:18Z",
+ "by": "claude-scheduled-task",
+ "mode": "시험",
+ "note": "이 파일을 올리면(push) GitHub 수집이 곧바로 시작됨. 내용은 요청 번호 기록용"
+}
