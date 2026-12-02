@@ -58,6 +58,9 @@ LOG=data/_log/run_log.txt
   echo "--- news_spikes.py (나스닥100 선물 5분 급변 탐지 → data/news/spikes.csv)"
   python scripts/news_spikes.py 2>&1 | tail -20
   echo "news_spikes exit=${PIPESTATUS[0]}"
+  echo "--- news_reactions.py (사건·급변별 선물 반응 5·30·60분, 마감 유지 비율 → data/news/reactions.csv)"
+  python scripts/news_reactions.py 2>&1 | grep -v '^주의: 거래일 목록 범위' | tail -15
+  echo "news_reactions exit=${PIPESTATUS[0]}"
   python scripts/numbers_catalog.py 2>&1 | tail -5
 } > /tmp/run_log.txt 2>&1
 cat /tmp/run_log.txt
