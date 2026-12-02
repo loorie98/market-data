@@ -128,15 +128,28 @@ def fred():
             out[sid] = {'error': _clean(e)[:200]}; status['detail'].setdefault('fred', {})[sid] = 'fail ' + _clean(e)[:120]
     save('fred.json', out)
 
-# 4. 미 재무부 국채 수익률 (공식 종가, 이번 달·지난달)
+# 4. 미 재무부 국채 수익률 (공식 종가) — 2026-12-01 재무부 페이지 개편으로 옛 주소(daily-treasury-rates.csv/all/YYYYMM) 404 → 새 주소(2026-12-02)
+#    올해 연도 파일 + 이번 달 파일(1월에는 작년 파일도). 날짜·항목은 받은 그대로만 저장(다른 날짜 값으로 채우지 않음)
+TREAS = 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/'
 @job('treasury_par_yield')
 def treasury():
-    frames = []
-    for m in {NOW.strftime('%Y%m'), (NOW.replace(day=1) - dt.timedelta(days=1)).strftime('%Y%m')}:
-        r = get('https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/all/'
-                f'{m}?type=daily_treasury_yield_curve&field_tdr_date_value_month={m}&page&_format=csv')
-        frames.append(pd.read_csv(io.StringIO(r.text)))
-    df = pd.concat(frames).drop_duplicates().sort_values('Date')
+    urls = [TREAS + f'daily-treasury-rate-archives/par-yield-curve-rates-{NOW.year}.csv',
+            TREAS + 'current-month/par-yield-curve/csv/current-month.csv']
+    if NOW.month == 1: urls.insert(0, TREAS + f'daily-treasury-rate-archives/par-yield-curve-rates-{NOW.year - 1}.csv')
+    frames, det = [], {}
+    for u in urls:
+        name = u.rsplit('/', 1)[1]
+        try:
+            r = get(u, retry=2)
+            if not r.text.lstrip().startswith('Date'): raise ValueError('CSV가 아님(페이지 구조 바뀜?) — 첫 글자: ' + r.text[:60].replace('\n', ' '))
+            df = pd.read_csv(io.StringIO(r.text))   # 예전과 같이 숫자로 읽음(4.30 → 4.3, 이미 쌓인 줄과 같은 모양)
+            frames.append(df); det[name] = f"ok {pd.to_datetime(df['Date']).max():%Y-%m-%d}"
+        except Exception as e:
+            det[name] = 'fail ' + _clean(f'{type(e).__name__}: {e} · {u}')[:200]
+    status['detail']['treasury_par_yield'] = det
+    if not frames: raise RuntimeError('재무부 파일 모두 못 받음: ' + ' / '.join(det.values()))
+    df = pd.concat(frames).drop_duplicates('Date', keep='last')
+    df = df.iloc[pd.to_datetime(df['Date']).argsort()]
     save('treasury_par_yield.csv', df.to_csv(index=False), 'text')
 
 # 5. Cboe — VIX 선물 정산가(최근 5영업일) + 옵션 풋/콜 일일 통계

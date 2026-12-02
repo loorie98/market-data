@@ -56,6 +56,9 @@ LOG=data/_log/run_log.txt
 cat /tmp/run_log.txt
 END_UTC=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 FAILS=$(grep -E "exit=[1-9]" /tmp/run_log.txt | tr '\n' ' ' | sed 's/,/;/g')
+# 자료 하나하나의 실패 → data/_log/alerts.csv (연속 횟수 포함). runs.csv 의 fail 칸에는 단계 실패 + '자료실패 N건'
+ITEMFAIL=$(python scripts/run_alerts.py "$START_UTC" "$REQ_ID" "$FAILS" 2>>/tmp/run_log.txt) || ITEMFAIL="알림 정리 실패"
+FAILS=$(echo "$FAILS $ITEMFAIL" | sed 's/,/;/g; s/^ *//; s/ *$//')
 [ -f data/_log/runs.csv ] || echo "run_start_utc,event,request_id,request_utc,run_end_utc,fail" > data/_log/runs.csv
 echo "$START_UTC,$EVENT,$REQ_ID,$REQ_UTC,$END_UTC,$FAILS" >> data/_log/runs.csv
 
