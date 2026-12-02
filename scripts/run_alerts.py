@@ -6,7 +6,8 @@
 import sys, os, csv, json
 START, REQ, STEPFAIL = (sys.argv[1:] + ['', '', ''])[:3]
 LOG = 'data/_log'
-COLS = ['run_start_utc', 'request_id', 'source', 'item', 'error', 'consecutive', 'where']
+COLS = ['run_start_utc', 'request_id', 'level', 'source', 'item', 'error', 'consecutive', 'where']
+# level: fail = 못 받음(고쳐야 할 수 있음) / info = 출처 사정으로 이번 회차 값 없음, 정상적으로 생김(예: 미국 새벽 야후 옵션 미결제약정 0) — 2026-12-02
 WHERE = {   # 고칠 곳 안내
     'yahoo_daily': 'scripts/collect.py yahoo_daily()', 'cnn_fear_greed': 'scripts/collect.py cnn()', 'fred': 'scripts/collect.py fred()',
     'treasury_par_yield': 'scripts/collect.py treasury()', 'cboe_vx_settlement': 'scripts/collect.py cboe_vx()', 'cboe_putcall': 'scripts/collect.py cboe_pc()',
@@ -30,7 +31,10 @@ else:
     except Exception: detail = {}
     for job, d in detail.items():
         for item, v in (d or {}).items():
-            if not str(v).startswith('ok'): found.append((job, item, str(v)))
+            if str(v).startswith('ok'): continue
+            if str(v) == 'stale':   # 옵션: 야후가 미국 새벽에 미결제약정을 0으로 비워 둔 회차 — 이번 회차 값 없음(data 폴더에 줄을 만들지 않음)
+                found.append((job, item, '야후 미결제약정 0(미국 새벽 미갱신) — 이번 회차 계산값 없음, 정상적으로 생김', 'info'))
+            else: found.append((job, item, str(v)))
 # 2) collect_numbers.py — 야후 일봉·분봉
 ns = [r for r in rows(f'{LOG}/status.csv') if r.get('script') == 'collect_numbers']
 lastn = ns[-1] if ns else None
@@ -48,13 +52,19 @@ runs = rows(f'{LOG}/runs.csv')
 prev_start = runs[-1]['run_start_utc'] if runs else None
 old = rows(f'{LOG}/alerts.csv')
 prev = {(r['source'], r['item']): int(r['consecutive'] or 1) for r in old if r['run_start_utc'] == prev_start}
-new = [{'run_start_utc': START, 'request_id': REQ, 'source': s, 'item': i, 'error': e.replace('\n', ' ')[:300],
-        'consecutive': prev.get((s, i), 0) + 1, 'where': WHERE.get(s, '')} for s, i, e in found]
+found = [f if len(f) == 4 else f + ('fail',) for f in found]
+new = [{'run_start_utc': START, 'request_id': REQ, 'level': lv, 'source': s, 'item': i, 'error': e.replace('\n', ' ')[:300],
+        'consecutive': prev.get((s, i), 0) + 1, 'where': WHERE.get(s, '')} for s, i, e, lv in found]
 p = f'{LOG}/alerts.csv'
+if old and 'level' not in old[0]:   # 예전 모양(level 칸 없음) → 칸을 넣어 다시 씀. 예전 'stale' 줄은 info
+    for r in old: r['level'] = 'info' if r.get('error') == 'stale' else 'fail'
+    with open(p, 'w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=COLS); w.writeheader(); w.writerows(old)
 exists = os.path.exists(p)
 with open(p, 'a', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=COLS)
     if not exists: w.writeheader()
     w.writerows(new)
-for r in new: print(f"  ⚠ {r['source']} {r['item']} · 연속 {r['consecutive']}회 · {r['error'][:150]}", file=sys.stderr)
-print(f"자료실패 {len(new)}건" if new else '')
+for r in new: print(f"  {'⚠' if r['level'] == 'fail' else 'ℹ'} {r['source']} {r['item']} · 연속 {r['consecutive']}회 · {r['error'][:150]}", file=sys.stderr)
+nf = sum(r['level'] == 'fail' for r in new); ni = len(new) - nf
+print(' '.join(x for x in (f'자료실패 {nf}건' if nf else '', f'참고 {ni}건' if ni else '') if x))

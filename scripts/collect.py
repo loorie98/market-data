@@ -153,10 +153,15 @@ def treasury():
     save('treasury_par_yield.csv', df.to_csv(index=False), 'text')
 
 # 5. Cboe — VIX 선물 정산가(최근 5영업일) + 옵션 풋/콜 일일 통계
+# 2026-12-02: 정산이 끝난 미국 거래일만 요청 — Cboe는 휴장일이나 아직 정산 전인 날짜로 요청해도 직전 파일을 돌려줘서,
+#   전날 값이 그 날짜로 저장된 적 있음(VX 2026-11-26 휴장일, 2026-11-24 뉴욕 시각으로 아직 11/23일 때 요청).
+#   → 날짜는 뉴욕 기준, 오늘은 뉴욕 17:00 이후에만, 휴장일 제외
 def recent_days(n=5):
-    d, out = NOW.date(), []
+    et = NOW.astimezone(CAL.ET)
+    d = et.date() if et.hour >= 17 else et.date() - dt.timedelta(days=1)
+    out = []
     while len(out) < n:
-        if d.weekday() < 5: out.append(d)
+        if CAL.is_trading(d): out.append(d)
         d -= dt.timedelta(days=1)
     return out
 @job('cboe_vx_settlement')
@@ -258,10 +263,10 @@ def options():
 
 # 8. 과거값 채우기(백필) — 하루 한 번씩 비어 있는 날짜를 조금씩 채움 (작업 폴더 series/ → data/sentiment/)
 SER = os.path.join(WORK, 'series'); os.makedirs(SER, exist_ok=True)
-def bdays_back(n):
+def bdays_back(n):   # 2026-12-02: 미국 휴장일 제외(위 recent_days와 같은 이유). 거래 일정표 범위(2026~2027) 밖은 주말만 뻼
     d, out = NOW.date() - dt.timedelta(days=1), []
     while len(out) < n:
-        if d.weekday() < 5: out.append(d)
+        if CAL.is_trading(d): out.append(d)
         d -= dt.timedelta(days=1)
     return out
 @job('backfill_cboe_putcall')
