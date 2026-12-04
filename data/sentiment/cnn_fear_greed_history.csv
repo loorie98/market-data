@@ -2964,6 +2964,7 @@ date,indicator,value,rating,fetched_utc
 2026-12-03,fear_greed,34.771429,fear,2026-12-03T13:37:58Z
 2026-12-03,fear_greed,47.171429,neutral,2026-12-03T23:19:27Z
 2026-12-03,fear_greed,47.114286,neutral,2026-12-04T12:35:58Z
+2026-12-03,fear_greed,41.942857,fear,2026-12-04T22:30:34Z
 2026-12-03,junk_bond_demand,1.331957,extreme fear,2026-12-03T13:37:58Z
 2026-12-03,junk_bond_demand,1.245635,extreme fear,2026-12-03T23:19:27Z
 2026-12-03,market_momentum_sp125,7570.45544,extreme greed,2026-12-03T23:19:27Z
@@ -2977,9 +2978,20 @@ date,indicator,value,rating,fetched_utc
 2026-12-03,safe_haven_demand,2.524,extreme fear,2026-12-03T23:19:27Z
 2026-12-03,safe_haven_demand,2.51857,extreme fear,2026-12-04T12:35:58Z
 2026-12-03,safe_haven_demand,2.524,extreme fear,2026-12-04T12:35:58Z
+2026-12-03,safe_haven_demand,2.51857,extreme fear,2026-12-04T22:30:34Z
 2026-12-03,stock_price_breadth,570.793102,extreme greed,2026-12-03T23:19:27Z
 2026-12-03,stock_price_strength,-6.734689,extreme fear,2026-12-03T23:19:27Z
 2026-12-04,fear_greed,47.114286,neutral,2026-12-04T12:35:58Z
+2026-12-04,fear_greed,39.828571,fear,2026-12-04T22:30:34Z
 2026-12-04,junk_bond_demand,1.245635,extreme fear,2026-12-04T12:35:58Z
+2026-12-04,junk_bond_demand,1.2569,extreme fear,2026-12-04T22:30:34Z
+2026-12-04,market_momentum_sp125,7569.58616,extreme greed,2026-12-04T22:30:34Z
+2026-12-04,market_momentum_sp500,7297.07,extreme greed,2026-12-04T22:30:34Z
 2026-12-04,market_volatility_vix,20.07,extreme fear,2026-12-04T12:35:58Z
+2026-12-04,market_volatility_vix,21.67,extreme fear,2026-12-04T22:30:34Z
 2026-12-04,market_volatility_vix_50,19.6556,extreme fear,2026-12-04T12:35:58Z
+2026-12-04,market_volatility_vix_50,19.6876,extreme fear,2026-12-04T22:30:34Z
+2026-12-04,put_call_options,0.771246,extreme fear,2026-12-04T22:30:34Z
+2026-12-04,safe_haven_demand,0.0572,extreme fear,2026-12-04T22:30:34Z
+2026-12-04,stock_price_breadth,602.352239,extreme greed,2026-12-04T22:30:34Z
+2026-12-04,stock_price_strength,-6.594901,extreme fear,2026-12-04T22:30:34Z
