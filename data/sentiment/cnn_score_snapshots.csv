@@ -164,6 +164,11 @@ cnn_timestamp,indicator,score,rating,previous_close,fetched_utc
 1796679459000.0,market_momentum_sp500,5.6,extreme fear,,2026-12-07T22:38:07Z
 1796680995000.0,stock_price_strength,31.6,fear,,2026-12-07T22:38:07Z
 1796681008000.0,stock_price_breadth,58.8,greed,,2026-12-07T22:38:07Z
+1796687990000.0,stock_price_breadth,58.8,greed,,2026-12-08T12:33:45Z
+1796687990000.0,stock_price_strength,31.6,fear,,2026-12-08T12:33:45Z
+1796691600000.0,junk_bond_demand,16.8,extreme fear,,2026-12-08T12:33:45Z
+1796732086000.0,market_volatility_vix,50,neutral,,2026-12-08T12:33:45Z
+1796732086000.0,market_volatility_vix_50,50,neutral,,2026-12-08T12:33:45Z
 2026-11-23T23:59:56+00:00,fear_greed,16.965863,extreme fear,9.673684,2026-11-24T02:58:17Z
 2026-11-24T01:00:00+00:00,fear_greed,16.965863,extreme fear,16.965863,2026-11-24T08:06:58Z
 2026-11-24T08:50:31+00:00,fear_greed,17.375092,extreme fear,16.965863,2026-11-24T10:02:14Z
@@ -200,3 +205,4 @@ cnn_timestamp,indicator,score,rating,previous_close,fetched_utc
 2026-12-04T22:11:12+00:00,fear_greed,39.828571,fear,47.114286,2026-12-04T22:30:34Z
 2026-12-07T11:35:46+00:00,fear_greed,39.828571,fear,39.828571,2026-12-07T12:32:59Z
 2026-12-07T22:03:28+00:00,fear_greed,31.971429,fear,39.828571,2026-12-07T22:38:07Z
+2026-12-08T12:14:46+00:00,fear_greed,31.971429,fear,31.971429,2026-12-08T12:33:45Z
