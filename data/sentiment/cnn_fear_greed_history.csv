@@ -3045,6 +3045,7 @@ date,indicator,value,rating,fetched_utc
 2026-12-09,stock_price_strength,-7.108341,extreme fear,2026-12-09T22:43:10Z
 2026-12-10,fear_greed,28.914286,fear,2026-12-10T13:07:49Z
 2026-12-10,fear_greed,24.114286,extreme fear,2026-12-10T22:51:32Z
+2026-12-10,fear_greed,24.085714,extreme fear,2026-12-11T12:57:30Z
 2026-12-10,junk_bond_demand,1.277614,extreme fear,2026-12-10T13:07:49Z
 2026-12-10,junk_bond_demand,1.313544,extreme fear,2026-12-10T22:51:32Z
 2026-12-10,market_momentum_sp125,7564.02504,extreme greed,2026-12-10T22:51:32Z
@@ -3058,3 +3059,7 @@ date,indicator,value,rating,fetched_utc
 2026-12-10,safe_haven_demand,-8.556357,extreme fear,2026-12-10T22:51:32Z
 2026-12-10,stock_price_breadth,587.198419,extreme greed,2026-12-10T22:51:32Z
 2026-12-10,stock_price_strength,-7.196024,extreme fear,2026-12-10T22:51:32Z
+2026-12-11,fear_greed,24.085714,extreme fear,2026-12-11T12:57:30Z
+2026-12-11,junk_bond_demand,1.313544,extreme fear,2026-12-11T12:57:30Z
+2026-12-11,market_volatility_vix,25.12,fear,2026-12-11T12:57:30Z
+2026-12-11,market_volatility_vix_50,20.4368,extreme fear,2026-12-11T12:57:30Z
