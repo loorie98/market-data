@@ -3098,6 +3098,7 @@ date,indicator,value,rating,fetched_utc
 2026-12-15,fear_greed,27.571429,fear,2026-12-15T13:00:32Z
 2026-12-15,fear_greed,22.085714,extreme fear,2026-12-15T22:50:23Z
 2026-12-15,fear_greed,22.057143,extreme fear,2026-12-16T12:15:01Z
+2026-12-15,fear_greed,24.028571,extreme fear,2026-12-16T22:14:14Z
 2026-12-15,junk_bond_demand,1.31307,extreme fear,2026-12-15T13:00:32Z
 2026-12-15,junk_bond_demand,1.318792,extreme fear,2026-12-15T22:50:23Z
 2026-12-15,market_momentum_sp125,7551.6928,extreme greed,2026-12-15T22:50:23Z
@@ -3111,9 +3112,20 @@ date,indicator,value,rating,fetched_utc
 2026-12-15,safe_haven_demand,-8.303844,extreme fear,2026-12-15T22:50:23Z
 2026-12-15,safe_haven_demand,-8.302484,extreme fear,2026-12-16T12:15:01Z
 2026-12-15,safe_haven_demand,-8.303844,extreme fear,2026-12-16T12:15:01Z
+2026-12-15,safe_haven_demand,-8.302484,extreme fear,2026-12-16T22:14:14Z
 2026-12-15,stock_price_breadth,458.75331,extreme greed,2026-12-15T22:50:23Z
 2026-12-15,stock_price_strength,-6.947164,extreme fear,2026-12-15T22:50:23Z
 2026-12-16,fear_greed,22.057143,extreme fear,2026-12-16T12:15:01Z
+2026-12-16,fear_greed,22.571429,extreme fear,2026-12-16T22:14:14Z
 2026-12-16,junk_bond_demand,1.318792,extreme fear,2026-12-16T12:15:01Z
+2026-12-16,junk_bond_demand,1.298229,extreme fear,2026-12-16T22:14:14Z
+2026-12-16,market_momentum_sp125,7547.4808,extreme greed,2026-12-16T22:14:14Z
+2026-12-16,market_momentum_sp500,6974.08,extreme greed,2026-12-16T22:14:14Z
 2026-12-16,market_volatility_vix,24.62,extreme fear,2026-12-16T12:15:01Z
+2026-12-16,market_volatility_vix,23.77,extreme fear,2026-12-16T22:14:14Z
 2026-12-16,market_volatility_vix_50,20.9752,extreme fear,2026-12-16T12:15:01Z
+2026-12-16,market_volatility_vix_50,20.9582,extreme fear,2026-12-16T22:14:14Z
+2026-12-16,put_call_options,0.905581,extreme fear,2026-12-16T22:14:14Z
+2026-12-16,safe_haven_demand,-6.331193,extreme fear,2026-12-16T22:14:14Z
+2026-12-16,stock_price_breadth,408.375588,extreme greed,2026-12-16T22:14:14Z
+2026-12-16,stock_price_strength,-7.162562,extreme fear,2026-12-16T22:14:14Z
