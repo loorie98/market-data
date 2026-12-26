@@ -1,10 +1,10 @@
 파일,설명,출처,줄수,시작,마지막,마지막_받은시각
-_log/alerts.csv,,,35,2026-12-02T06:14:35Z,2026-12-02T11:10:25Z,
-_log/collect_py_status.csv,collect.py(CNN·FRED·Cboe·옵션 등) 회차별 성공·실패,자체,71,2026-11-24T02:58:17+00:00,2026-12-25T17:54:33+00:00,
+_log/alerts.csv,,,36,2026-12-02T06:14:35Z,2026-12-25T17:54:22Z,
+_log/collect_py_status.csv,collect.py(CNN·FRED·Cboe·옵션 등) 회차별 성공·실패,자체,72,2026-11-24T02:58:17+00:00,2026-12-26T01:41:56+00:00,
 _log/migration_check.csv,"옛 data/ 자료를 이 저장소로 옮길 때의 대조표(2026-11-29, 기록용)",자체,67,CNN 세부 종합점수,풋/콜 TOTAL,
-_log/news_status.csv,,,40,2026-12-02T09:58:10Z,2026-12-25T17:56:37Z,
-_log/runs.csv,,,42,2026-12-02T05:09:55Z,2026-12-24T22:13:56Z,
-_log/status.csv,collect_numbers.py 시세 수집 회차별 성공·실패,자체,50,2026-11-28T17:26:15Z,2026-12-25T17:55:10Z,
+_log/news_status.csv,,,41,2026-12-02T09:58:10Z,2026-12-26T01:44:49Z,
+_log/runs.csv,,,43,2026-12-02T05:09:55Z,2026-12-25T17:54:22Z,
+_log/status.csv,collect_numbers.py 시세 수집 회차별 성공·실패,자체,51,2026-11-28T17:26:15Z,2026-12-26T01:43:14Z,
 breadth/n100_breadth.csv,"나스닥100 시장 폭(20·50·200일선 위 비율, 상승·하락 종목 수)",야후 종목 일봉 → 자체 계산,6113,2003-01-02,2026-12-24,2026-12-24T22:14:05Z
 daily/BTC.csv,비트코인 일봉(시가·고가·저가·종가·거래량),야후 차트 API,4482,2014-09-17,2026-12-24,2026-12-25T17:55:10Z
 daily/BZ.csv,브렌트 원유 선물 일봉(시가·고가·저가·종가·거래량),야후 차트 API,4852,2007-07-30,2026-12-24,2026-12-25T17:55:10Z
@@ -182,14 +182,15 @@ news/articles/2026-12-19.csv,,,328,finnhub:144736333,yahoo:feb89dbc-a651-30cb-be
 news/articles/2026-12-20.csv,,,340,finnhub:139937692,yahoo:fcb907d4-a153-30c5-813b-304d2d5166a6,2026-12-21T22:19:31Z
 news/articles/2026-12-21.csv,,,1215,fed:https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm,yahoo:fdf509de-fdf6-30c7-ad19-cdecd5dcd700,2026-12-22T22:18:25Z
 news/articles/2026-12-22.csv,,,1308,finnhub:139946954,yahoo:ffff0fb0-6bac-3751-b20b-ca475cb14ac0,2026-12-24T22:16:52Z
-news/articles/2026-12-23.csv,,,1312,finnhub:141399066,yahoo:ffbb31f7-eda0-3f86-8be8-5bd6ced2a5d1,2026-12-25T17:56:37Z
-news/articles/2026-12-24.csv,,,932,finnhub:139932206,yahoo:fe4a398f-268c-3677-8628-e408704442cc,2026-12-25T17:56:37Z
-news/articles/2026-12-25.csv,,,272,finnhub:144869679,yahoo:ff842e37-f6df-37fe-8a08-1dfa6ed19b02,2026-12-25T17:56:37Z
+news/articles/2026-12-23.csv,,,1316,finnhub:141399066,yahoo:ffbb31f7-eda0-3f86-8be8-5bd6ced2a5d1,2026-12-26T01:44:49Z
+news/articles/2026-12-24.csv,,,951,finnhub:139932206,yahoo:fe4a398f-268c-3677-8628-e408704442cc,2026-12-26T01:44:49Z
+news/articles/2026-12-25.csv,,,400,finnhub:144869679,yahoo:ff842e37-f6df-37fe-8a08-1dfa6ed19b02,2026-12-26T01:44:49Z
+news/articles/2026-12-26.csv,,,8,finnhub:144881557,yahoo:3bd3a753-ab35-36f0-8662-89b493997772,2026-12-26T01:44:49Z
 news/reactions.csv,,,120,spike:2026-11-29T23:50:00Z,spike:2026-12-23T14:40:00Z,
 news/sec_filings.csv,,,0,,,
 news/spikes.csv,,,102,NQ,NQ,
-options/qqq_spy_daily.csv,QQQ·SPY 옵션 자체 계산(감마 플립·풋 월·콜 월·Net GEX·풋/콜) — 수집 회차별 한 줄,야후 옵션 목록 → 자체 계산(추정),118,2026-11-24T02:58Z,2026-12-25T17:54+00:00,2026-12-25T17:54:33Z
-sentiment/cnn_fear_greed_history.csv,"CNN 공포탐욕 종합·세부 지표 일별 원값(약 1년, 회차마다 덧붙임)",CNN dataviz graphdata,3242,2025-10-20,2026-12-24,2026-12-25T17:54:33Z
+options/qqq_spy_daily.csv,QQQ·SPY 옵션 자체 계산(감마 플립·풋 월·콜 월·Net GEX·풋/콜) — 수집 회차별 한 줄,야후 옵션 목록 → 자체 계산(추정),120,2026-11-24T02:58Z,2026-12-26T01:41+00:00,2026-12-26T01:41:56Z
+sentiment/cnn_fear_greed_history.csv,"CNN 공포탐욕 종합·세부 지표 일별 원값(약 1년, 회차마다 덧붙임)",CNN dataviz graphdata,3244,2025-10-20,2026-12-24,2026-12-26T01:41:56Z
 sentiment/cnn_score_snapshots.csv,CNN 종합·세부 점수 — 수집 회차별 그때 값,CNN dataviz graphdata,424,1795467599000.0,2026-12-24T23:59:55+00:00,2026-12-25T17:54:33Z
 sentiment/cnn_sub_scores.csv,CNN 세부 7개 점수 — 거래일별 마감 점수(확정·잠정 표시),"CNN(수집기가 매일 모음, 11/20~)",83,2026-11-20,2026-12-24,2026-12-24T22:14:05Z
 sentiment/putcall.csv,Cboe 풋/콜 비율(시장 전체·지수·ETP·주식 등),Cboe 일일 통계,3781,2026-05-12,2026-12-24,2026-12-25T17:54:33Z

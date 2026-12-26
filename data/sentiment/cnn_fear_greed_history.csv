@@ -3238,6 +3238,8 @@ date,indicator,value,rating,fetched_utc
 2026-12-24,put_call_options,0.690152,extreme fear,2026-12-24T22:14:05Z
 2026-12-24,put_call_options,0.690157,extreme fear,2026-12-25T17:54:33Z
 2026-12-24,put_call_options,0.690152,extreme fear,2026-12-25T17:54:33Z
+2026-12-24,put_call_options,0.690157,extreme fear,2026-12-26T01:41:56Z
+2026-12-24,put_call_options,0.690152,extreme fear,2026-12-26T01:41:56Z
 2026-12-24,safe_haven_demand,2.413613,extreme fear,2026-12-24T22:14:05Z
 2026-12-24,stock_price_breadth,635.713503,extreme greed,2026-12-24T22:14:05Z
 2026-12-24,stock_price_strength,-5.002814,extreme fear,2026-12-24T22:14:05Z
