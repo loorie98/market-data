@@ -3252,6 +3252,7 @@ date,indicator,value,rating,fetched_utc
 2026-12-28,market_volatility_vix,15.43,extreme fear,2026-12-28T21:40:28Z
 2026-12-28,market_volatility_vix_50,21.1364,extreme fear,2026-12-28T21:40:28Z
 2026-12-28,put_call_options,0.710172,extreme fear,2026-12-28T21:40:28Z
+2026-12-28,put_call_options,0.710217,extreme fear,2026-12-29T03:58:13Z
 2026-12-28,safe_haven_demand,1.495348,extreme fear,2026-12-28T21:40:28Z
 2026-12-28,stock_price_breadth,697.002602,extreme greed,2026-12-28T21:40:28Z
 2026-12-28,stock_price_strength,-5.070459,extreme fear,2026-12-28T21:40:28Z
