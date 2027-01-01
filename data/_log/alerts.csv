@@ -35,3 +35,4 @@ run_start_utc,request_id,level,source,item,error,consecutive,where
 2026-12-02T11:10:25Z,20261202T110821Z-종목분봉,info,options_qqq_spy,QQQ,"야후 미결제약정 0(미국 새벽 미갱신) — 이번 회차 계산값 없음, 정상적으로 생김",7,scripts/collect.py options()
 2026-12-02T11:10:25Z,20261202T110821Z-종목분봉,info,options_qqq_spy,SPY,"야후 미결제약정 0(미국 새벽 미갱신) — 이번 회차 계산값 없음, 정상적으로 생김",7,scripts/collect.py options()
 2026-12-25T17:54:22Z,,fail,step,collect_breadth,collect_breadth 종료 코드 1,1,scripts/run.sh 단계 (data/_log/run_log.txt 참고)
+2027-01-01T02:05:08Z,,fail,treasury_par_yield,par-yield-curve-rates-2027.csv,fail HTTPError: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2027.csv · https://home.tr,1,scripts/collect.py treasury()
